@@ -1,0 +1,14 @@
+# Configuración de Cloudflare Pages (también sirve para probar en local con "npx wrangler pages dev")
+name = "analisis-de-datos"
+pages_build_output_dir = "public"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "analisis-de-datos"
+# Pega aquí el id que te da "Create database" en Cloudflare (paso 4 de la guía)
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+# Pega aquí el ID de cliente de Google (paso 3 de la guía). Es público: no es una contraseña.
+GOOGLE_CLIENT_ID = ""

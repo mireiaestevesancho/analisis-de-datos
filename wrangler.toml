@@ -2,6 +2,7 @@
 name = "analisis-de-datos"
 main = "worker.js"
 compatibility_date = "2026-01-01"
+workers_dev = true
 
 [assets]
 directory = "./public"
@@ -12,5 +13,5 @@ database_name = "analisis-de-datos"
 database_id = "13ec5543-2228-4e1c-8d22-91eeb8c9958e"
 
 [vars]
-# ID de cliente de Google (lo pondremos en el paso de Google)
-GOOGLE_CLIENT_ID = ""
+# ID de cliente de Google (es público, no es una contraseña)
+GOOGLE_CLIENT_ID = "224013548045-ucvsfh91edevh32kmt7c217knfgaofda.apps.googleusercontent.com"

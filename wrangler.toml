@@ -6,6 +6,9 @@ workers_dev = true
 
 [assets]
 directory = "./public"
+binding = "ASSETS"
+# El Worker revisa cada petición para exigir el inicio de sesión con Google
+run_worker_first = true
 
 [[d1_databases]]
 binding = "DB"

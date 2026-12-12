@@ -29,7 +29,7 @@ const Progreso = (() => {
   async function subir() {
     if (nube) {
       const r = await fetch('api/progreso', {method: 'PUT', headers: {'content-type': 'application/json'}, body: JSON.stringify(P), credentials: 'same-origin'});
-      if (r.status === 401) { nube = false; yo = null; pintarCuenta(); throw new Error('sesión caducada'); }
+      if (r.status === 401) { nube = false; yo = null; pintarCuenta(); location.href = '/entrar?volver=' + encodeURIComponent(location.pathname); throw new Error('sesión caducada'); }
       if (!r.ok) throw new Error('error ' + r.status);
       estado('Guardado en tu cuenta de Google');
     } else if (db && uid) {
@@ -84,6 +84,7 @@ const Progreso = (() => {
         try { await fetch('api/auth/salir', {method: 'POST', credentials: 'same-origin'}); } catch (e) {}
         try { google.accounts.id.disableAutoSelect(); } catch (e) {}
         nube = false; yo = null; pintarCuenta(clientId); estado('Guardado en este navegador');
+        location.href = '/entrar';
       };
     } else if (clientId) {
       c.innerHTML = '<p class="cu-txt">Entra con Google para guardar tu progreso en cualquier dispositivo.</p><div class="cu-btn"></div>';

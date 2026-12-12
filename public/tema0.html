@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R desde cero · Análisis de Datos</title>
+  <meta name="claude:search" content="Tema 0 de Análisis de Datos (4.º GITI, ETSII-UPM): R desde cero. Explicado desde cero, con cada comando de R paso a paso, comprobaciones rápidas, progreso por apartados, apuntes en PDF y test del tema.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <script src="menu.js" defer></script>
+</head>
+<body class="study" style="--tc:#3d4f66">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <aside class="sidebar" id="menu">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true">AD</span>
+      <span>Análisis de Datos<small>ETSII · UPM</small></span>
+    </a>
+    <nav aria-label="Estudio"><a href="index.html">Inicio</a><a href="index.html#temario">Temario</a><a href="ejercicios.html">Ejercicios en R</a><a href="simulacros.html">Simulacros</a><a href="datos.html">Datos y código</a></nav>
+    <nav aria-label="Temas" class="navtemas">
+      <h2>Temas</h2><a href="tema0.html" aria-current="page"><i class="dot" style="background:#3d4f66"></i>T0 · R desde cero</a><a href="tema1.html"><i class="dot" style="background:#2f6db3"></i>T1 · Descriptiva</a><a href="tema2.html"><i class="dot" style="background:#0f7d8c"></i>T2 · Regresión</a><a href="tema3.html"><i class="dot" style="background:#6d4bb3"></i>T3 · Componentes principales</a><a href="tema4.html"><i class="dot" style="background:#c2552f"></i>T4 · Análisis discriminante</a><a href="tema5.html"><i class="dot" style="background:#b07a0a"></i>T5 · Análisis clúster</a><a href="tema6.html"><i class="dot" style="background:#2c7a3f"></i>T6 · Árboles y random forest</a>
+    </nav>
+    <div class="sidebar-footer"><a href="https://cuartodegiti.es/">Cuarto de GITI</a></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false">Menú</button>
+      <span>Análisis de Datos</span>
+      <a href="https://cuartodegiti.es/">Cuarto de GITI</a>
+      <div class="readbar" aria-hidden="true"><i></i></div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <section class="study-hero tema-hero">
+        <div class="th-text">
+          <p class="eyebrow">Tema 0 · Antes de empezar</p>
+          <h1>R desde cero</h1>
+          <p class="lead">Si nunca has usado R, empieza aquí. En 30 minutos tendrás RStudio funcionando, sabrás leer un archivo de datos y moverte por él, que es lo que se pide en todas las preguntas de examen.</p>
+        <div class="hero-facts"><span>R + RStudio</span><span>read.table · $ · [ , ] · factor · table · mean</span></div>
+
+          <div class="tprog" data-tema="tema0"><div class="bar"><i></i></div><span class="tp-txt">0 %</span></div>
+          <div class="actions"><button type="button" class="button dl" data-pdf="apuntes/tema0.pdf" data-name="Apuntes tema 0 - Analisis de Datos.pdf">Descargar apuntes (PDF)</button><a class="secondary" href="tema1.html">Ir al tema 1</a></div>
+        </div>
+        <div class="th-art"><svg class="ill" viewBox="0 0 120 90" role="img" aria-hidden="true" style="--c:#3d4f66"><rect x="10" y="10" width="100" height="70" rx="8" fill="#0b2644"/><circle cx="21" cy="20" r="3" fill="#e4572e"/><circle cx="31" cy="20" r="3" fill="#f2c14e"/><circle cx="41" cy="20" r="3" fill="#57b883"/><text x="18" y="44" font-family="monospace" font-size="13" fill="#a7ead5">&gt;</text><rect x="30" y="35" width="46" height="8" rx="3" fill="#ffffff" opacity=".85"/><rect x="18" y="52" width="60" height="6" rx="3" fill="#ffffff" opacity=".35"/><rect x="18" y="63" width="42" height="6" rx="3" fill="#ffffff" opacity=".35"/><text x="84" y="70" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#8fb8e8">R</text></svg></div>
+      </section>
+      <div class="start"><div><h3>Vas a aprender</h3><ul><li>Instalar R y RStudio y orientarte en sus paneles</li><li>Leer un archivo de datos y ver qué contiene</li><li>Sacar columnas, filtrar filas y contar con condiciones</li><li>Pasar variables cualitativas a factor</li></ul></div>
+        <div><h3>Necesitas</h3><ul><li>Un ordenador (el mismo que llevarás al examen)</li><li>Los archivos de <a href="datos.html">Datos y código</a></li></ul><p class="mins">Tiempo: unos 30 minutos</p></div>
+        <div class="kw"><h3>Palabras clave</h3><p>objeto · vector · data.frame · factor · directorio de trabajo · paquete</p></div></div>
+      <nav class="toc" aria-label="Apartados"><div class="toc-h"><strong>Apartados</strong><span>10 apartados · unos 16 min de lectura · márcalos al terminar</span></div><div class="toc-g"><a href="#instalar" data-sec="instalar"><span class="tn">1</span><span class="tt">Instalar R y RStudio</span><small>1 min</small><span class="chk" aria-hidden="true"></span></a><a href="#rstudio" data-sec="rstudio"><span class="tn">2</span><span class="tt">RStudio por dentro</span><small>1 min</small><span class="chk" aria-hidden="true"></span></a><a href="#objetos" data-sec="objetos"><span class="tn">3</span><span class="tt">Objetos y operaciones</span><small>2 min</small><span class="chk" aria-hidden="true"></span></a><a href="#vectores" data-sec="vectores"><span class="tn">4</span><span class="tt">Vectores: muchos datos en un objeto</span><small>2 min</small><span class="chk" aria-hidden="true"></span></a><a href="#leer" data-sec="leer"><span class="tn">5</span><span class="tt">Leer un archivo de datos</span><small>2 min</small><span class="chk" aria-hidden="true"></span></a><a href="#acceder" data-sec="acceder"><span class="tn">6</span><span class="tt">Moverse por un data.frame</span><small>2 min</small><span class="chk" aria-hidden="true"></span></a><a href="#factores" data-sec="factores"><span class="tn">7</span><span class="tt">Variables cualitativas: factor</span><small>2 min</small><span class="chk" aria-hidden="true"></span></a><a href="#paquetes" data-sec="paquetes"><span class="tn">8</span><span class="tt">Funciones, ayuda y paquetes</span><small>1 min</small><span class="chk" aria-hidden="true"></span></a><a href="#errores" data-sec="errores"><span class="tn">9</span><span class="tt">Errores típicos y cómo leerlos</span><small>1 min</small><span class="chk" aria-hidden="true"></span></a><a href="#plantilla" data-sec="plantilla"><span class="tn">10</span><span class="tt">Plantilla para cada pregunta de examen</span><small>2 min</small><span class="chk" aria-hidden="true"></span></a></div></nav>
+      <section id="instalar" class="lesson-card">
+        <h2 class="sh"><span class="num">1</span><span class="st">Instalar R y RStudio</span><small class="mins">1 min</small></h2>
+        <p><b>R</b> es el lenguaje (el motor que hace los cálculos) y <b>RStudio</b> es el programa en el que escribes y ejecutas el código. Son gratuitos y necesitas los dos, instalados en este orden:</p>
+        <ol class="steps">
+          <li>Descarga R desde <a href="https://cran.r-project.org/">cran.r-project.org</a>: elige tu sistema (Windows, macOS o Linux), descarga el instalador y acepta las opciones por defecto.</li>
+          <li>Descarga RStudio Desktop (versión gratuita) desde <a href="https://posit.co/download/rstudio-desktop/">posit.co</a> e instálalo.</li>
+          <li>Abre <b>RStudio</b> (no R). Si ves una ventana con varios paneles y una consola que empieza por <code>&gt;</code>, todo está bien.</li>
+        </ol>
+        <div class="note"><strong>En el examen</strong> llevas tu propio portátil: comprueba antes que R, RStudio y los paquetes de la asignatura están instalados y que sabes dónde tienes los archivos de datos.</div>
+      </section>
+
+      <section id="rstudio" class="lesson-card">
+        <h2 class="sh"><span class="num">2</span><span class="st">RStudio por dentro</span><small class="mins">1 min</small></h2>
+        <div class="grid2">
+          <div class="mini"><h4>Script (arriba a la izquierda)</h4><p>Donde escribes el código y lo guardas (archivo .R). Ábrelo con <b>File → New File → R Script</b>.</p></div>
+          <div class="mini"><h4>Consola (abajo a la izquierda)</h4><p>Donde se ejecuta el código y aparecen los resultados.</p></div>
+          <div class="mini"><h4>Entorno (arriba a la derecha)</h4><p>Los objetos que has creado: tus datos, modelos, vectores…</p></div>
+          <div class="mini"><h4>Archivos, gráficos y ayuda (abajo a la derecha)</h4><p>Aquí salen los gráficos y la ayuda de cada función.</p></div>
+        </div>
+        <h3>Tres atajos que vas a usar siempre</h3>
+        <ul>
+          <li><b>Ctrl + Intro</b> (Cmd + Intro en Mac): ejecuta la línea donde está el cursor, o lo que tengas seleccionado.</li>
+          <li><b>Ctrl + Mayús + H</b>: elegir el <b>directorio de trabajo</b>, la carpeta donde R busca los archivos. Elige la carpeta donde están tus .txt.</li>
+          <li><b>Ctrl + L</b>: limpiar la consola.</li>
+        </ul>
+        <p>Los exámenes empiezan casi siempre con esta línea, que borra lo anterior para partir de cero:</p>
+<div class="lines" data-code="rm(list = ls()); graphics.off(); cat(&quot;\014&quot;)   # borra objetos, cierra gráficos y limpia la consola"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>rm(list = ls()); graphics.off(); cat(&quot;\014&quot;)</pre><p><code>rm</code> borra objetos; <code>ls</code> lista los objetos creados; <code>graphics.off</code> cierra los gráficos abiertos. <span class="nota">Borra objetos, cierra gráficos y limpia la consola</span></p></div></div>
+        <div class="check" data-ok="1"><p>Tienes <code>cuerpo.txt</code> en la carpeta «Datos» y R dice que no encuentra el archivo. ¿Qué haces primero?</p>
+          <button type="button">Reinstalar R</button><button type="button">Elegir «Datos» como directorio de trabajo (Ctrl + Mayús + H)</button><button type="button">Cambiar el nombre del archivo</button>
+          <p class="exp">R busca los archivos en el directorio de trabajo. Si no es la carpeta donde están tus datos, <code>read.table</code> da «cannot open file».</p></div>
+      </section>
+
+      <section id="objetos" class="lesson-card">
+        <h2 class="sh"><span class="num">3</span><span class="st">Objetos y operaciones</span><small class="mins">2 min</small></h2>
+        <p>Todo lo que guardas en R es un <b>objeto</b> con un nombre. Se asigna con <code>=</code> o con <code>&lt;-</code> (son equivalentes para lo que hacemos):</p>
+        <div class="walk"><ol>
+          <li><div class="lines" data-code="x = 10"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>x = 10</pre><p>Se guarda en <code>x</code>.</p></div></div><div class="exp">Crea el objeto <code>x</code> con el valor 10. No muestra nada: solo lo guarda.</div></li>
+          <li><div class="lines" data-code="x"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>x</pre><p>Muestra el resultado en la consola.</p></div></div><div class="exp">Escribir el nombre de un objeto lo muestra: <code>[1] 10</code>. El <code>[1]</code> indica que es el primer elemento.</div></li>
+          <li><div class="lines" data-code="(y = x * 2 + 1)"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>(y = x * 2 + 1)</pre><p>Se guarda en <code>y</code>.</p></div></div><div class="exp">Los paréntesis alrededor hacen las dos cosas: guardan y muestran (21). Lo verás mucho en las soluciones.</div></li>
+          <li><div class="lines" data-code="sqrt(25); log(10); exp(1); abs(-3); round(3.14159, 2)"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>sqrt(25); log(10); exp(1); abs(-3); round(3.14159, 2)</pre><p><code>sqrt</code> raíz cuadrada; <code>log</code> toma el logaritmo neperiano; <code>exp</code> exponencial.</p></div></div><div class="exp">Funciones matemáticas: raíz, logaritmo neperiano, exponencial, valor absoluto, redondeo a 2 decimales. El <code>;</code> separa varias órdenes en una línea.</div></li>
+          <li><div class="lines" data-code="5 &gt; 3; 5 == 3; 5 != 3"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>5 &gt; 3; 5 == 3; 5 != 3</pre><p>Muestra el resultado en la consola.</p></div></div><div class="exp">Comparaciones: dan <code>TRUE</code> o <code>FALSE</code>. Ojo: para comparar se usa <b>==</b> (dos iguales); un solo <code>=</code> asigna.</div></li>
+          <li><div class="lines" data-code="235.2 / 20"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>235.2 / 20</pre><p>Muestra el resultado en la consola.</p></div></div><div class="exp">R como calculadora. Esta, en concreto, pasa 20 millas por galón a litros cada 100 km (11,76): la usarás con cars.txt.</div></li>
+        </ol></div>
+        <p class="muted">R distingue mayúsculas: <code>Peso</code> y <code>peso</code> son nombres distintos. Si el archivo tiene la columna <code>peso</code> y escribes <code>dat$Peso</code>, obtienes <code>NULL</code>.</p>
+      </section>
+
+      <section id="vectores" class="lesson-card">
+        <h2 class="sh"><span class="num">4</span><span class="st">Vectores: muchos datos en un objeto</span><small class="mins">2 min</small></h2>
+        <div class="walk"><ol>
+          <li><div class="lines" data-code="notas = c(8, 7, 9, 8.5)"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>notas = c(8, 7, 9, 8.5)</pre><p><code>c</code> combina valores en un vector. Se guarda en <code>notas</code>.</p></div></div><div class="exp"><code>c()</code> (de «combinar») crea un vector con varios valores.</div></li>
+          <li><div class="lines" data-code="mean(notas); sd(notas); length(notas); sum(notas)"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>mean(notas); sd(notas); length(notas); sum(notas)</pre><p><code>mean</code> calcula la media; <code>sd</code> calcula la desviación típica; <code>length</code> cuenta los elementos.</p></div></div><div class="exp">Media, desviación típica, número de elementos y suma. Son las funciones que más vas a usar.</div></li>
+          <li><div class="lines" data-code="notas[2]; notas[c(1, 3)]; notas[2:4]"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>notas[2]; notas[c(1, 3)]; notas[2:4]</pre><p><code>c</code> combina valores en un vector. Los corchetes <code>[filas, columnas]</code> eligen una parte de la tabla (un lado vacío = todas; un signo menos = quitar).</p></div></div><div class="exp">Los <b>corchetes</b> eligen elementos por posición: el segundo; el primero y el tercero; del segundo al cuarto (<code>2:4</code> es 2, 3, 4).</div></li>
+          <li><div class="lines" data-code="notas &gt; 7.5"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>notas &gt; 7.5</pre><p>Muestra el resultado en la consola.</p></div></div><div class="exp">Comparar un vector da un vector de TRUE/FALSE: <code>TRUE FALSE TRUE TRUE</code>.</div></li>
+          <li><div class="lines" data-code="notas[notas &gt; 7.5]; sum(notas &gt; 7.5)"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>notas[notas &gt; 7.5]; sum(notas &gt; 7.5)</pre><p><code>sum</code> suma (aplicado a una condición, cuenta cuántos la cumplen).</p></div></div><div class="exp">Dos trucos clave: meter la condición en el corchete <b>filtra</b> (8, 9, 8.5) y <code>sum</code> de una condición <b>cuenta</b> cuántos la cumplen (3), porque TRUE vale 1.</div></li>
+        </ol></div>
+        <div class="check" data-ok="2"><p>¿Qué devuelve <code>sum(c(3, 8, 12, 5) &gt; 4)</code>?</p>
+          <button type="button">28</button><button type="button">25</button><button type="button">3</button>
+          <p class="exp">La comparación da FALSE, TRUE, TRUE, TRUE; al sumar, cada TRUE cuenta 1. Así se contestan preguntas como «¿cuántas personas miden más de 180?».</p></div>
+      </section>
+
+      <section id="leer" class="lesson-card">
+        <h2 class="sh"><span class="num">5</span><span class="st">Leer un archivo de datos</span><small class="mins">2 min</small></h2>
+        <p>Los datos del curso son archivos de texto con una fila por individuo y una columna por variable; la primera fila tiene los nombres. Se leen con <code>read.table</code> y quedan en un <b>data.frame</b> (una tabla):</p>
+        <div class="walk"><ol>
+          <li><div class="lines" data-code="dat = read.table(&quot;cuerpo.txt&quot;, header = TRUE)"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>dat = read.table(&quot;cuerpo.txt&quot;, header = TRUE)</pre><p><code>read.table</code> lee un archivo de texto y lo guarda como tabla (data.frame). Header = TRUE: la primera fila son los nombres. Se guarda en <code>dat</code>.</p></div></div><div class="exp">Lee el archivo y lo guarda en <code>dat</code> (el nombre lo eliges tú). <code>header = TRUE</code> (o <code>T</code>) le dice que la primera fila son los nombres de las variables.</div></li>
+          <li><div class="lines" data-code="head(dat)"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>head(dat)</pre><p><code>head</code> muestra las 6 primeras filas para comprobar que los datos se han leído bien.</p></div></div><div class="exp">Muestra las 6 primeras filas. Úsalo siempre para comprobar que se ha leído bien.</div></li>
+          <li><div class="lines" data-code="dim(dat); names(dat)"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>dim(dat); names(dat)</pre><p><code>dim</code> da el número de filas y de columnas; <code>names</code> da los nombres de las columnas.</p></div></div><div class="exp">Dimensiones (507 filas y 25 columnas) y nombres de las columnas. <b>Mira los nombres exactos</b> (mayúsculas, guiones bajos) antes de usarlos.</div></li>
+          <li><div class="lines" data-code="str(dat); summary(dat)"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>str(dat); summary(dat)</pre><p><code>str</code> muestra el tipo de cada columna; <code>summary</code> resume el objeto: con datos, mínimo, cuartiles, media y máximo; con un modelo, la tabla de coeficientes, el error y el R².</p></div></div><div class="exp"><code>str</code> dice el tipo de cada columna; <code>summary</code> da mínimo, cuartiles, media y máximo de todas.</div></li>
+          <li><div class="lines" data-code="gastos = read.csv(&quot;gastos.csv&quot;, header = TRUE)"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>gastos = read.csv(&quot;gastos.csv&quot;, header = TRUE)</pre><p><code>read.csv</code> lee un archivo .csv (separado por comas). Header = TRUE: la primera fila son los nombres. Se guarda en <code>gastos</code>.</p></div></div><div class="exp">Los archivos .csv (separados por comas) se leen con <code>read.csv</code>.</div></li>
+        </ol></div>
+      </section>
+
+      <section id="acceder" class="lesson-card">
+        <h2 class="sh"><span class="num">6</span><span class="st">Moverse por un data.frame</span><small class="mins">2 min</small></h2>
+        <div class="walk"><ol>
+          <li><div class="lines" data-code="dat$peso"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>dat$peso</pre><p>El <code>$</code> saca una parte del objeto (una columna de una tabla o un resultado guardado dentro de un modelo) y se muestra.</p></div></div><div class="exp">El <b>$</b> saca una columna por su nombre: el vector con los 507 pesos.</div></li>
+          <li><div class="lines" data-code="mean(dat$peso)"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>mean(dat$peso)</pre><p><code>mean</code> calcula la media.</p></div></div><div class="exp">Y sobre esa columna aplicas cualquier función: peso medio, 69,15 kg.</div></li>
+          <li><div class="lines" data-code="dat[25, ]; dat[, 23]; dat[25, 23]"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>dat[25, ]; dat[, 23]; dat[25, 23]</pre><p>Los corchetes <code>[filas, columnas]</code> eligen una parte de la tabla (un lado vacío = todas; un signo menos = quitar).</p></div></div><div class="exp">Corchetes <b>[fila, columna]</b>: la fila 25 entera; la columna 23 entera (el peso); el peso de la persona 25. Dejar un lado vacío significa «todas».</div></li>
+          <li><div class="lines" data-code="dat[, 10:21]"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>dat[, 10:21]</pre><p>Los corchetes <code>[filas, columnas]</code> eligen una parte de la tabla (un lado vacío = todas; un signo menos = quitar).</p></div></div><div class="exp">Las columnas 10 a 21 (los 12 perímetros). Los exámenes dan las variables con su número de columna precisamente para esto.</div></li>
+          <li><div class="lines" data-code="dat[, c(23, 3, 9, 25)]"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>dat[, c(23, 3, 9, 25)]</pre><p><code>c</code> combina valores en un vector. Los corchetes <code>[filas, columnas]</code> eligen una parte de la tabla (un lado vacío = todas; un signo menos = quitar).</p></div></div><div class="exp">Columnas sueltas, en el orden que quieras (aquí peso, A_cade, A_tobillo, sexo).</div></li>
+          <li><div class="lines" data-code="muj = dat[dat$sexo == 0, ]"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>muj = dat[dat$sexo == 0, ]</pre><p>Se guarda en <code>muj</code>. Los corchetes <code>[filas, columnas]</code> eligen una parte de la tabla (un lado vacío = todas; un signo menos = quitar).</p></div></div><div class="exp">Filtrar filas con una condición: solo las mujeres (sexo vale 0). Fíjate en la coma: la condición va en el lado de las filas.</div></li>
+          <li><div class="lines" data-code="mean(dat$peso[dat$sexo == 1])"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>mean(dat$peso[dat$sexo == 1])</pre><p><code>mean</code> calcula la media.</p></div></div><div class="exp">Peso medio solo de los hombres: el corchete filtra el vector de pesos.</div></li>
+          <li><div class="lines" data-code="dat[-24, ]"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>dat[-24, ]</pre><p>Los corchetes <code>[filas, columnas]</code> eligen una parte de la tabla (un lado vacío = todas; un signo menos = quitar).</p></div></div><div class="exp">El signo menos <b>quita</b>: todo menos la fila 24. Se usa para reestimar un modelo sin un atípico.</div></li>
+        </ol></div>
+        <div class="check" data-ok="0"><p>¿Cómo obtienes las columnas 1 a 9 solo de los hombres de cuerpo.txt?</p>
+          <button type="button">dat[dat$sexo == 1, 1:9]</button><button type="button">dat[1:9, dat$sexo == 1]</button><button type="button">dat$sexo[1:9]</button>
+          <p class="exp">Primero filas (la condición) y después columnas: <code>[filas, columnas]</code>.</p></div>
+      </section>
+
+      <section id="factores" class="lesson-card">
+        <h2 class="sh"><span class="num">7</span><span class="st">Variables cualitativas: factor</span><small class="mins">2 min</small></h2>
+        <p>Muchas variables cualitativas vienen como números (<code>sexo</code> 0/1, <code>origin</code> 1/2/3, <code>navegador</code> 1/2/3). Si no las conviertes en <b>factor</b>, R las trata como números y los modelos salen mal.</p>
+        <div class="walk"><ol>
+          <li><div class="lines" data-code="dat$sexo = factor(dat$sexo, labels = c(&quot;Mujer&quot;, &quot;Hombre&quot;))"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>dat$sexo = factor(dat$sexo, labels = c(&quot;Mujer&quot;, &quot;Hombre&quot;))</pre><p><code>factor</code> convierte la variable en cualitativa (factor); <code>c</code> combina valores en un vector. Labels: nombres de cada nivel, en el orden de los códigos. El resultado sustituye (o crea) la columna <code>dat$sexo</code>.</p></div></div><div class="exp">Convierte sexo en factor y pone etiquetas en el orden de los códigos (0 → Mujer, 1 → Hombre).</div></li>
+          <li><div class="lines" data-code="table(dat$sexo)"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>table(dat$sexo)</pre><p><code>table</code> cuenta cuántas observaciones hay de cada categoría (o de cada combinación, si son dos variables).</p></div></div><div class="exp">Cuenta cuántos hay de cada: 260 mujeres y 247 hombres.</div></li>
+          <li><div class="lines" data-code="tapply(dat$peso, dat$sexo, mean)"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>tapply(dat$peso, dat$sexo, mean)</pre><p><code>tapply</code> aplica una función (media, sd…) a la variable por separado en cada grupo.</p></div></div><div class="exp">Aplica una función por grupos: peso medio de cada sexo (60,6 y 78,1). Cambia <code>mean</code> por <code>sd</code>, <code>median</code> o <code>length</code>.</div></li>
+          <li><div class="lines" data-code="cars$origin = factor(cars$origin, labels = c(&quot;USA&quot;, &quot;EUR&quot;, &quot;JAP&quot;))"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>cars$origin = factor(cars$origin, labels = c(&quot;USA&quot;, &quot;EUR&quot;, &quot;JAP&quot;))</pre><p><code>factor</code> convierte la variable en cualitativa (factor); <code>c</code> combina valores en un vector. Labels: nombres de cada nivel, en el orden de los códigos. El resultado sustituye (o crea) la columna <code>cars$origin</code>.</p></div></div><div class="exp">Lo mismo con el origen de los coches. Después, en <code>predict</code>, el valor de un factor va entre comillas: <code>origin = "USA"</code>.</div></li>
+        </ol></div>
+      </section>
+
+      <section id="paquetes" class="lesson-card">
+        <h2 class="sh"><span class="num">8</span><span class="st">Funciones, ayuda y paquetes</span><small class="mins">1 min</small></h2>
+        <ul>
+          <li>Una función se llama con su nombre y paréntesis: <code>mean(x)</code>. Los argumentos con nombre van con <code>=</code>: <code>hist(x, col = "blue")</code>.</li>
+          <li><code>?mean</code> abre la ayuda de la función, con ejemplos al final.</li>
+          <li>Un <b>paquete</b> añade funciones. Se instala una vez con <code>install.packages("nombre")</code> y se carga en cada sesión con <code>library(nombre)</code>.</li>
+        </ul>
+<div class="lines" data-code="install.packages(c(&quot;MASS&quot;, &quot;car&quot;, &quot;psych&quot;, &quot;corrplot&quot;, &quot;factoextra&quot;, &quot;rpart&quot;, &quot;rpart.plot&quot;, &quot;rattle&quot;, &quot;randomForest&quot;, &quot;multiUS&quot;))
+library(MASS)              # lda
+library(multiUS)           # ldaPlus
+source(&quot;prinfact.R&quot;)       # carga una función guardada en un archivo (componentes principales)"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>install.packages(c(&quot;MASS&quot;, &quot;car&quot;, &quot;psych&quot;, &quot;corrplot&quot;, &quot;factoextra&quot;, &quot;rpart&quot;, &quot;rpart.plot&quot;, &quot;rattle&quot;, &quot;randomForest&quot;, &quot;multiUS&quot;))</pre><p><code>install.packages</code> instala paquetes (solo una vez); <code>c</code> combina valores en un vector.</p></div><div class="ln"><pre>library(MASS)</pre><p><code>library</code> carga un paquete (hay que hacerlo en cada sesión). <span class="nota">Lda</span></p></div><div class="ln"><pre>library(multiUS)</pre><p>Otra vez <code>library</code>, ahora con otros datos o variables. <span class="nota">LdaPlus</span></p></div><div class="ln"><pre>source(&quot;prinfact.R&quot;)</pre><p><code>source</code> carga funciones guardadas en un archivo .R. <span class="nota">Carga una función guardada en un archivo (componentes principales)</span></p></div></div>
+        <p class="muted">Instálalos todos antes del examen, con conexión a internet. <code>prinfact.R</code> está en <a href="datos.html">Datos y código</a>.</p>
+      </section>
+
+      <section id="errores" class="lesson-card">
+        <h2 class="sh"><span class="num">9</span><span class="st">Errores típicos y cómo leerlos</span><small class="mins">1 min</small></h2>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Mensaje</th><th>Qué pasa</th><th>Solución</th></tr></thead>
+          <tbody>
+            <tr><td><code>cannot open file 'cuerpo.txt'</code></td><td>R no encuentra el archivo.</td><td>Directorio de trabajo (Ctrl + Mayús + H) o nombre mal escrito.</td></tr>
+            <tr><td><code>object 'dat' not found</code></td><td>Usas un objeto que no existe (o no ejecutaste la línea que lo crea).</td><td>Ejecuta el script desde arriba.</td></tr>
+            <tr><td><code>could not find function "ldaPlus"</code></td><td>Paquete sin cargar.</td><td><code>library(multiUS)</code>.</td></tr>
+            <tr><td><code>undefined columns selected</code></td><td>Falta la coma en <code>dat[ , ]</code> o un nombre está mal.</td><td>Revisa <code>names(dat)</code>.</td></tr>
+            <tr><td>Resultado <code>NULL</code> o <code>NA</code></td><td>Nombre de columna con otra mayúscula, o datos faltantes.</td><td><code>names(dat)</code>; <code>na.omit(dat)</code>.</td></tr>
+            <tr><td>Un factor sale como un solo coeficiente numérico</td><td>No lo has pasado a factor.</td><td><code>factor()</code> antes del modelo.</td></tr>
+          </tbody></table></div>
+      </section>
+
+      <section id="plantilla" class="lesson-card">
+        <h2 class="sh"><span class="num">10</span><span class="st">Plantilla para cada pregunta de examen</span><small class="mins">2 min</small></h2>
+        <p>Casi todas las preguntas se resuelven con este esqueleto. Cópialo en tu script y cambia lo que pida el enunciado:</p>
+<div class="lines" data-code="# ================= PREGUNTA X =================
+rm(list = ls()); graphics.off(); cat(&quot;\014&quot;)
+dat = read.table(&quot;cuerpo.txt&quot;, header = TRUE)    # 1. leer
+dat$sexo = factor(dat$sexo)                       # 2. cualitativas a factor
+dat = dat[dat$sexo == 1, ]                        # 3. filtrar si lo piden (solo hombres...)
+sel = dat[, c(23, 1, 2, 10)]                      # 4. quedarte con las columnas que dicen
+mod = lm(peso ~ ., data = sel)                    # 5. la técnica que pidan
+summary(mod)                                      # 6. leer la salida y contestar"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>rm(list = ls()); graphics.off(); cat(&quot;\014&quot;)</pre><p><span class="nota">================= PREGUNTA X =================</span> <code>rm</code> borra objetos; <code>ls</code> lista los objetos creados; <code>graphics.off</code> cierra los gráficos abiertos.</p></div><div class="ln"><pre>dat = read.table(&quot;cuerpo.txt&quot;, header = TRUE)</pre><p><code>read.table</code> lee un archivo de texto y lo guarda como tabla (data.frame). Header = TRUE: la primera fila son los nombres. Se guarda en <code>dat</code>. <span class="nota">1. leer</span></p></div><div class="ln"><pre>dat$sexo = factor(dat$sexo)</pre><p><code>factor</code> convierte la variable en cualitativa (factor). El resultado sustituye (o crea) la columna <code>dat$sexo</code>. <span class="nota">2. cualitativas a factor</span></p></div><div class="ln"><pre>dat = dat[dat$sexo == 1, ]</pre><p>Se guarda en <code>dat</code>. Los corchetes <code>[filas, columnas]</code> eligen una parte de la tabla (un lado vacío = todas; un signo menos = quitar). <span class="nota">3. filtrar si lo piden (solo hombres...)</span></p></div><div class="ln"><pre>sel = dat[, c(23, 1, 2, 10)]</pre><p><code>c</code> combina valores en un vector. Se guarda en <code>sel</code>. Los corchetes <code>[filas, columnas]</code> eligen una parte de la tabla (un lado vacío = todas; un signo menos = quitar). <span class="nota">4. quedarte con las columnas que dicen</span></p></div><div class="ln"><pre>mod = lm(peso ~ ., data = sel)</pre><p><code>lm</code> estima el modelo de regresión: a la izquierda de ~ la respuesta, a la derecha los regresores. Respuesta: <code>peso</code>; explicativas: todas las demás columnas. Se guarda en <code>mod</code>. <span class="nota">5. la técnica que pidan</span></p></div><div class="ln"><pre>summary(mod)</pre><p><code>summary</code> resume el objeto: con datos, mínimo, cuartiles, media y máximo; con un modelo, la tabla de coeficientes, el error y el R². <span class="nota">6. leer la salida y contestar</span></p></div></div>
+        <p>Siguiente paso: <a href="tema1.html">Tema 1 · Descriptiva →</a></p>
+      </section>
+
+      <section class="lesson-card finish" id="fin">
+        <h2>Cierra el tema</h2>
+        <div class="finish-grid">
+          <div><b class="fin-pct">0 %</b><span class="fin-txt">completado</span></div>
+          <div><p>Cuando lo tengas, pasa al tema 1. Descarga estos apuntes para tener a mano los comandos básicos.</p>
+          <div class="actions"><a class="button" href="tema1.html">Empezar el tema 1</a><button type="button" class="dl" data-pdf="apuntes/tema0.pdf" data-name="Apuntes tema 0 - Analisis de Datos.pdf">Descargar apuntes</button></div></div>
+        </div>
+      </section>
+      <nav class="pager" aria-label="Temas"><a href="index.html#temario">← Temario</a><a href="tema1.html">Descriptiva multivariante →</a></nav>
+    </main>
+  </div>
+  <script src="meta.js"></script>
+  <script src="sims.js"></script>
+  <script src="progress.js"></script>
+  <script src="tema.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Análisis de Datos · Cuarto de GITI</title>
+  <meta name="claude:search" content="Academia de Análisis de Datos de 4.º GITI (ETSII-UPM): seis temas ilustrados con barra de progreso, apuntes en PDF, ejercicios resueltos en R y simulacros tipo test de las PEP con corrección inmediata y progreso guardado.">
+  <link rel="stylesheet" href="style.css">
+  
+  <script src="menu.js" defer></script>
+</head>
+<body class="study" style="--tc:#176854">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <aside class="sidebar" id="menu">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true">AD</span>
+      <span>Análisis de Datos<small>ETSII · UPM</small></span>
+    </a>
+    <nav aria-label="Estudio"><a href="index.html" aria-current="page">Inicio</a><a href="index.html#temario">Temario</a><a href="ejercicios.html">Ejercicios en R</a><a href="simulacros.html">Simulacros</a><a href="datos.html">Datos y código</a></nav>
+    <nav aria-label="Temas" class="navtemas">
+      <h2>Temas</h2><a href="tema0.html"><i class="dot" style="background:#3d4f66"></i>T0 · R desde cero</a><a href="tema1.html"><i class="dot" style="background:#2f6db3"></i>T1 · Descriptiva</a><a href="tema2.html"><i class="dot" style="background:#0f7d8c"></i>T2 · Regresión</a><a href="tema3.html"><i class="dot" style="background:#6d4bb3"></i>T3 · Componentes principales</a><a href="tema4.html"><i class="dot" style="background:#c2552f"></i>T4 · Análisis discriminante</a><a href="tema5.html"><i class="dot" style="background:#b07a0a"></i>T5 · Análisis clúster</a><a href="tema6.html"><i class="dot" style="background:#2c7a3f"></i>T6 · Árboles y random forest</a>
+    </nav>
+    <div class="sidebar-footer"><a href="https://cuartodegiti.es/">Cuarto de GITI</a></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false">Menú</button>
+      <span>Análisis de Datos</span>
+      <a href="https://cuartodegiti.es/">Cuarto de GITI</a>
+      <div class="readbar" aria-hidden="true"><i></i></div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <section id="inicio" class="study-hero home-hero">
+        <div class="hh-text">
+          <p class="eyebrow">4.º GITI · ETSII</p>
+          <h1>Análisis de Datos</h1>
+          <p>Temario, ejercicios en R y simulacros, hechos con los apuntes, prácticas y exámenes de la asignatura.</p>
+          <div class="global">
+            <div class="ring" id="g-ring" style="--p:0"><span id="g-pct">0 %</span></div>
+            <div><b id="g-title">Empieza por el tema 0</b><span id="g-sub">7 temas · 78 preguntas de examen</span></div>
+          </div>
+          <div class="actions"><a class="button" id="g-next" href="tema0.html">Empezar</a><a class="secondary" href="simulacros.html">Hacer un simulacro</a><a class="secondary" href="datos.html#apuntes">Apuntes en PDF</a></div>
+        </div>
+        <div class="hh-art" aria-hidden="true"><div class="hh-grid"><a href="tema1.html" style="--c:#2f6db3" tabindex="-1"><svg class="ill" viewBox="0 0 120 90" role="img" aria-hidden="true" style="--c:#2f6db3"><rect x="14" y="58" width="12" height="22" rx="2" fill="var(--c)" opacity=".35"/><rect x="29" y="40" width="12" height="40" rx="2" fill="var(--c)" opacity=".55"/><rect x="44" y="22" width="12" height="58" rx="2" fill="var(--c)"/><rect x="59" y="30" width="12" height="50" rx="2" fill="var(--c)" opacity=".8"/><rect x="74" y="50" width="12" height="30" rx="2" fill="var(--c)" opacity=".5"/><rect x="89" y="66" width="12" height="14" rx="2" fill="var(--c)" opacity=".3"/><path d="M8 78 C30 78 36 14 52 14 S78 76 112 78" fill="none" stroke="#0b2644" stroke-width="2.5"/></svg><span>Descriptiva</span></a><a href="tema2.html" style="--c:#0f7d8c" tabindex="-1"><svg class="ill" viewBox="0 0 120 90" role="img" aria-hidden="true" style="--c:#0f7d8c"><circle cx="16" cy="72" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="24" cy="64" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="30" cy="70" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="38" cy="58" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="44" cy="52" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="50" cy="60" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="58" cy="46" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="64" cy="40" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="70" cy="48" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="78" cy="34" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="86" cy="30" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="92" cy="38" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="100" cy="22" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="106" cy="18" r="3.6" fill="var(--c)" opacity=".75"/><line x1="10" y1="78" x2="112" y2="14" stroke="#0b2644" stroke-width="3" stroke-linecap="round"/><line x1="58" y1="46" x2="58" y2="42.5" stroke="#c2552f" stroke-width="2"/></svg><span>Regresión</span></a><a href="tema3.html" style="--c:#6d4bb3" tabindex="-1"><svg class="ill" viewBox="0 0 120 90" role="img" aria-hidden="true" style="--c:#6d4bb3"><ellipse cx="60" cy="46" rx="46" ry="18" transform="rotate(-28 60 46)" fill="var(--c)" opacity=".16"/><circle cx="30" cy="66" r="3" fill="var(--c)" opacity=".7"/><circle cx="38" cy="58" r="3" fill="var(--c)" opacity=".7"/><circle cx="44" cy="62" r="3" fill="var(--c)" opacity=".7"/><circle cx="52" cy="50" r="3" fill="var(--c)" opacity=".7"/><circle cx="58" cy="46" r="3" fill="var(--c)" opacity=".7"/><circle cx="64" cy="42" r="3" fill="var(--c)" opacity=".7"/><circle cx="70" cy="40" r="3" fill="var(--c)" opacity=".7"/><circle cx="78" cy="32" r="3" fill="var(--c)" opacity=".7"/><circle cx="86" cy="28" r="3" fill="var(--c)" opacity=".7"/><circle cx="48" cy="44" r="3" fill="var(--c)" opacity=".7"/><circle cx="72" cy="50" r="3" fill="var(--c)" opacity=".7"/><circle cx="90" cy="24" r="3" fill="var(--c)" opacity=".7"/><line x1="60" y1="46" x2="98" y2="26" stroke="#0b2644" stroke-width="3" stroke-linecap="round"/><line x1="60" y1="46" x2="66" y2="58" stroke="#0b2644" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="46" r="3.5" fill="#0b2644"/></svg><span>Componentes principales</span></a><a href="tema4.html" style="--c:#c2552f" tabindex="-1"><svg class="ill" viewBox="0 0 120 90" role="img" aria-hidden="true" style="--c:#c2552f"><circle cx="18" cy="24" r="3.4" fill="var(--c)"/><circle cx="26" cy="32" r="3.4" fill="var(--c)"/><circle cx="22" cy="42" r="3.4" fill="var(--c)"/><circle cx="34" cy="22" r="3.4" fill="var(--c)"/><circle cx="32" cy="40" r="3.4" fill="var(--c)"/><circle cx="40" cy="30" r="3.4" fill="var(--c)"/><circle cx="28" cy="52" r="3.4" fill="var(--c)"/><circle cx="42" cy="46" r="3.4" fill="var(--c)"/><circle cx="78" cy="48" r="3.4" fill="#2f6db3"/><circle cx="86" cy="58" r="3.4" fill="#2f6db3"/><circle cx="94" cy="50" r="3.4" fill="#2f6db3"/><circle cx="84" cy="70" r="3.4" fill="#2f6db3"/><circle cx="96" cy="66" r="3.4" fill="#2f6db3"/><circle cx="102" cy="58" r="3.4" fill="#2f6db3"/><circle cx="74" cy="62" r="3.4" fill="#2f6db3"/><circle cx="90" cy="78" r="3.4" fill="#2f6db3"/><line x1="16" y1="84" x2="108" y2="8" stroke="#0b2644" stroke-width="2.5" stroke-dasharray="6 5"/></svg><span>Análisis discriminante</span></a><a href="tema5.html" style="--c:#b07a0a" tabindex="-1"><svg class="ill" viewBox="0 0 120 90" role="img" aria-hidden="true" style="--c:#b07a0a"><circle cx="30" cy="30" r="18" fill="var(--c)" opacity=".18"/><circle cx="86" cy="28" r="16" fill="#2f6db3" opacity=".16"/><circle cx="62" cy="66" r="18" fill="#2c7a3f" opacity=".16"/><circle cx="24" cy="26" r="3.2" fill="var(--c)"/><circle cx="32" cy="22" r="3.2" fill="var(--c)"/><circle cx="36" cy="34" r="3.2" fill="var(--c)"/><circle cx="26" cy="38" r="3.2" fill="var(--c)"/><circle cx="20" cy="30" r="3.2" fill="var(--c)"/><circle cx="82" cy="22" r="3.2" fill="#2f6db3"/><circle cx="90" cy="26" r="3.2" fill="#2f6db3"/><circle cx="84" cy="34" r="3.2" fill="#2f6db3"/><circle cx="94" cy="32" r="3.2" fill="#2f6db3"/><circle cx="56" cy="62" r="3.2" fill="#2c7a3f"/><circle cx="64" cy="58" r="3.2" fill="#2c7a3f"/><circle cx="70" cy="68" r="3.2" fill="#2c7a3f"/><circle cx="58" cy="72" r="3.2" fill="#2c7a3f"/><circle cx="66" cy="74" r="3.2" fill="#2c7a3f"/></svg><span>Análisis clúster</span></a><a href="tema6.html" style="--c:#2c7a3f" tabindex="-1"><svg class="ill" viewBox="0 0 120 90" role="img" aria-hidden="true" style="--c:#2c7a3f"><path d="M60 18 L32 44 M60 18 L88 44 M32 44 L18 70 M32 44 L46 70 M88 44 L76 70 M88 44 L102 70" stroke="#0b2644" stroke-width="2.5" fill="none"/><rect x="48" y="10" width="24" height="14" rx="4" fill="var(--c)"/><rect x="21" y="37" width="22" height="13" rx="4" fill="var(--c)" opacity=".8"/><rect x="77" y="37" width="22" height="13" rx="4" fill="var(--c)" opacity=".8"/><circle cx="18" cy="74" r="7" fill="var(--c)" opacity=".5"/><circle cx="46" cy="74" r="7" fill="var(--c)" opacity=".5"/><circle cx="76" cy="74" r="7" fill="var(--c)" opacity=".5"/><circle cx="102" cy="74" r="7" fill="var(--c)" opacity=".5"/></svg><span>Árboles y random forest</span></a></div></div>
+      </section>
+
+
+
+      <section id="temario">
+        <h2>Temario</h2>
+        <a class="tile ttile t0" id="tema-0" href="tema0.html" style="--c:#3d4f66" data-tema="tema0">
+            <div class="tt-art"><svg class="ill" viewBox="0 0 120 90" role="img" aria-hidden="true" style="--c:#3d4f66"><rect x="10" y="10" width="100" height="70" rx="8" fill="#0b2644"/><circle cx="21" cy="20" r="3" fill="#e4572e"/><circle cx="31" cy="20" r="3" fill="#f2c14e"/><circle cx="41" cy="20" r="3" fill="#57b883"/><text x="18" y="44" font-family="monospace" font-size="13" fill="#a7ead5">&gt;</text><rect x="30" y="35" width="46" height="8" rx="3" fill="#ffffff" opacity=".85"/><rect x="18" y="52" width="60" height="6" rx="3" fill="#ffffff" opacity=".35"/><rect x="18" y="63" width="42" height="6" rx="3" fill="#ffffff" opacity=".35"/><text x="84" y="70" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#8fb8e8">R</text></svg></div>
+            <div class="t0-body"><span class="subject-index">Tema 0 · si nunca has usado R</span><h3>R desde cero</h3><p>Instalar R y RStudio, leer datos, $, corchetes, factores y los errores típicos.</p>
+            <div class="tt-prog"><div class="bar"><i></i></div><span class="tt-pct">0 %</span></div>
+            <span class="tt-cta">Empezar →</span></div>
+          </a>
+        <h3>Primera parte</h3>
+        <div class="tiles"><a class="tile ttile" id="tema-1" href="tema1.html" style="--c:#2f6db3" data-tema="tema1">
+            <div class="tt-art"><svg class="ill" viewBox="0 0 120 90" role="img" aria-hidden="true" style="--c:#2f6db3"><rect x="14" y="58" width="12" height="22" rx="2" fill="var(--c)" opacity=".35"/><rect x="29" y="40" width="12" height="40" rx="2" fill="var(--c)" opacity=".55"/><rect x="44" y="22" width="12" height="58" rx="2" fill="var(--c)"/><rect x="59" y="30" width="12" height="50" rx="2" fill="var(--c)" opacity=".8"/><rect x="74" y="50" width="12" height="30" rx="2" fill="var(--c)" opacity=".5"/><rect x="89" y="66" width="12" height="14" rx="2" fill="var(--c)" opacity=".3"/><path d="M8 78 C30 78 36 14 52 14 S78 76 112 78" fill="none" stroke="#0b2644" stroke-width="2.5"/></svg></div>
+            <span class="subject-index">Tema 1</span><h3>Descriptiva</h3><p>Tipos de datos, histogramas, boxplot, tablas dobles, covarianza y correlación.</p>
+            <div class="tt-prog"><div class="bar"><i></i></div><span class="tt-pct">0 %</span></div>
+            <span class="tt-cta">Empezar →</span>
+          </a><a class="tile ttile" id="tema-2" href="tema2.html" style="--c:#0f7d8c" data-tema="tema2">
+            <div class="tt-art"><svg class="ill" viewBox="0 0 120 90" role="img" aria-hidden="true" style="--c:#0f7d8c"><circle cx="16" cy="72" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="24" cy="64" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="30" cy="70" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="38" cy="58" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="44" cy="52" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="50" cy="60" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="58" cy="46" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="64" cy="40" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="70" cy="48" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="78" cy="34" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="86" cy="30" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="92" cy="38" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="100" cy="22" r="3.6" fill="var(--c)" opacity=".75"/><circle cx="106" cy="18" r="3.6" fill="var(--c)" opacity=".75"/><line x1="10" y1="78" x2="112" y2="14" stroke="#0b2644" stroke-width="3" stroke-linecap="round"/><line x1="58" y1="46" x2="58" y2="42.5" stroke="#c2552f" stroke-width="2"/></svg></div>
+            <span class="subject-index">Tema 2</span><h3>Regresión</h3><p>Leer el summary, variables cualitativas, step, predicción e intervalos, diagnosis.</p>
+            <div class="tt-prog"><div class="bar"><i></i></div><span class="tt-pct">0 %</span></div>
+            <span class="tt-cta">Empezar →</span>
+          </a><a class="tile ttile" id="tema-3" href="tema3.html" style="--c:#6d4bb3" data-tema="tema3">
+            <div class="tt-art"><svg class="ill" viewBox="0 0 120 90" role="img" aria-hidden="true" style="--c:#6d4bb3"><ellipse cx="60" cy="46" rx="46" ry="18" transform="rotate(-28 60 46)" fill="var(--c)" opacity=".16"/><circle cx="30" cy="66" r="3" fill="var(--c)" opacity=".7"/><circle cx="38" cy="58" r="3" fill="var(--c)" opacity=".7"/><circle cx="44" cy="62" r="3" fill="var(--c)" opacity=".7"/><circle cx="52" cy="50" r="3" fill="var(--c)" opacity=".7"/><circle cx="58" cy="46" r="3" fill="var(--c)" opacity=".7"/><circle cx="64" cy="42" r="3" fill="var(--c)" opacity=".7"/><circle cx="70" cy="40" r="3" fill="var(--c)" opacity=".7"/><circle cx="78" cy="32" r="3" fill="var(--c)" opacity=".7"/><circle cx="86" cy="28" r="3" fill="var(--c)" opacity=".7"/><circle cx="48" cy="44" r="3" fill="var(--c)" opacity=".7"/><circle cx="72" cy="50" r="3" fill="var(--c)" opacity=".7"/><circle cx="90" cy="24" r="3" fill="var(--c)" opacity=".7"/><line x1="60" y1="46" x2="98" y2="26" stroke="#0b2644" stroke-width="3" stroke-linecap="round"/><line x1="60" y1="46" x2="66" y2="58" stroke="#0b2644" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="46" r="3.5" fill="#0b2644"/></svg></div>
+            <span class="subject-index">Tema 3</span><h3>Componentes principales</h3><p>Pesos, cargas, comunalidad, cuántas componentes, scores y biplot.</p>
+            <div class="tt-prog"><div class="bar"><i></i></div><span class="tt-pct">0 %</span></div>
+            <span class="tt-cta">Empezar →</span>
+          </a></div>
+        <h3>Segunda parte</h3>
+        <div class="tiles"><a class="tile ttile" id="tema-4" href="tema4.html" style="--c:#c2552f" data-tema="tema4">
+            <div class="tt-art"><svg class="ill" viewBox="0 0 120 90" role="img" aria-hidden="true" style="--c:#c2552f"><circle cx="18" cy="24" r="3.4" fill="var(--c)"/><circle cx="26" cy="32" r="3.4" fill="var(--c)"/><circle cx="22" cy="42" r="3.4" fill="var(--c)"/><circle cx="34" cy="22" r="3.4" fill="var(--c)"/><circle cx="32" cy="40" r="3.4" fill="var(--c)"/><circle cx="40" cy="30" r="3.4" fill="var(--c)"/><circle cx="28" cy="52" r="3.4" fill="var(--c)"/><circle cx="42" cy="46" r="3.4" fill="var(--c)"/><circle cx="78" cy="48" r="3.4" fill="#2f6db3"/><circle cx="86" cy="58" r="3.4" fill="#2f6db3"/><circle cx="94" cy="50" r="3.4" fill="#2f6db3"/><circle cx="84" cy="70" r="3.4" fill="#2f6db3"/><circle cx="96" cy="66" r="3.4" fill="#2f6db3"/><circle cx="102" cy="58" r="3.4" fill="#2f6db3"/><circle cx="74" cy="62" r="3.4" fill="#2f6db3"/><circle cx="90" cy="78" r="3.4" fill="#2f6db3"/><line x1="16" y1="84" x2="108" y2="8" stroke="#0b2644" stroke-width="2.5" stroke-dasharray="6 5"/></svg></div>
+            <span class="subject-index">Tema 4</span><h3>Análisis discriminante</h3><p>Función de Fisher, coeficientes estandarizados, Wilks, clasificación y validación.</p>
+            <div class="tt-prog"><div class="bar"><i></i></div><span class="tt-pct">0 %</span></div>
+            <span class="tt-cta">Empezar →</span>
+          </a><a class="tile ttile" id="tema-5" href="tema5.html" style="--c:#b07a0a" data-tema="tema5">
+            <div class="tt-art"><svg class="ill" viewBox="0 0 120 90" role="img" aria-hidden="true" style="--c:#b07a0a"><circle cx="30" cy="30" r="18" fill="var(--c)" opacity=".18"/><circle cx="86" cy="28" r="16" fill="#2f6db3" opacity=".16"/><circle cx="62" cy="66" r="18" fill="#2c7a3f" opacity=".16"/><circle cx="24" cy="26" r="3.2" fill="var(--c)"/><circle cx="32" cy="22" r="3.2" fill="var(--c)"/><circle cx="36" cy="34" r="3.2" fill="var(--c)"/><circle cx="26" cy="38" r="3.2" fill="var(--c)"/><circle cx="20" cy="30" r="3.2" fill="var(--c)"/><circle cx="82" cy="22" r="3.2" fill="#2f6db3"/><circle cx="90" cy="26" r="3.2" fill="#2f6db3"/><circle cx="84" cy="34" r="3.2" fill="#2f6db3"/><circle cx="94" cy="32" r="3.2" fill="#2f6db3"/><circle cx="56" cy="62" r="3.2" fill="#2c7a3f"/><circle cx="64" cy="58" r="3.2" fill="#2c7a3f"/><circle cx="70" cy="68" r="3.2" fill="#2c7a3f"/><circle cx="58" cy="72" r="3.2" fill="#2c7a3f"/><circle cx="66" cy="74" r="3.2" fill="#2c7a3f"/></svg></div>
+            <span class="subject-index">Tema 5</span><h3>Análisis clúster</h3><p>Distancias, encadenamientos, dendrograma, k-means y cómo describir los grupos.</p>
+            <div class="tt-prog"><div class="bar"><i></i></div><span class="tt-pct">0 %</span></div>
+            <span class="tt-cta">Empezar →</span>
+          </a><a class="tile ttile" id="tema-6" href="tema6.html" style="--c:#2c7a3f" data-tema="tema6">
+            <div class="tt-art"><svg class="ill" viewBox="0 0 120 90" role="img" aria-hidden="true" style="--c:#2c7a3f"><path d="M60 18 L32 44 M60 18 L88 44 M32 44 L18 70 M32 44 L46 70 M88 44 L76 70 M88 44 L102 70" stroke="#0b2644" stroke-width="2.5" fill="none"/><rect x="48" y="10" width="24" height="14" rx="4" fill="var(--c)"/><rect x="21" y="37" width="22" height="13" rx="4" fill="var(--c)" opacity=".8"/><rect x="77" y="37" width="22" height="13" rx="4" fill="var(--c)" opacity=".8"/><circle cx="18" cy="74" r="7" fill="var(--c)" opacity=".5"/><circle cx="46" cy="74" r="7" fill="var(--c)" opacity=".5"/><circle cx="76" cy="74" r="7" fill="var(--c)" opacity=".5"/><circle cx="102" cy="74" r="7" fill="var(--c)" opacity=".5"/></svg></div>
+            <span class="subject-index">Tema 6</span><h3>Árboles y random forest</h3><p>CART de regresión y clasificación, Gini, cp y poda, bosques, OOB e importancia.</p>
+            <div class="tt-prog"><div class="bar"><i></i></div><span class="tt-pct">0 %</span></div>
+            <span class="tt-cta">Empezar →</span>
+          </a></div>
+        <p class="muted">Cada tema avanza al marcar sus apartados como hechos (60 %) y al contestar sus preguntas de examen (40 %). La guía de la asignatura reparte los temas en dos bloques de evaluación: el discriminante (tema 4) entra en la PEP 1, junto con los tres primeros.</p>
+      </section>
+
+      <section id="progreso" class="lesson-card">
+        <h2>Tu progreso</h2>
+        <p class="muted"><span data-sync>Guardado en este navegador</span>. Si inicias sesión (con Google, en el menú lateral), también se guarda en tu cuenta y lo recuperas en cualquier dispositivo.</p>
+        <div class="stats">
+          <div><b id="p-temas">0/7</b><span>temas completados</span></div>
+          <div><b id="p-preg">0/78</b><span>preguntas contestadas</span></div>
+          <div><b id="p-acierto">–</b><span>de acierto</span></div>
+        </div>
+        <div id="p-sims" class="simlist"></div>
+        <details>
+          <summary>Pasar el progreso a otro dispositivo</summary>
+          <p>Copia tu código aquí y pégalo en la misma sección desde el otro dispositivo. Se combina con lo que ya tengas allí.</p>
+          <div class="actions"><button type="button" id="p-copy">Copiar mi código</button><button type="button" id="p-reset">Borrar mi progreso</button></div>
+          <label for="p-code">Pegar un código</label>
+          <textarea id="p-code" rows="3" placeholder="Pega aquí el código de progreso"></textarea>
+          <div class="actions"><button type="button" id="p-load">Cargar código</button></div>
+          <p id="p-msg" class="muted" aria-live="polite"></p>
+        </details>
+      </section>
+
+      <section id="evaluacion" class="lesson-card">
+        <h2>Cómo se evalúa</h2>
+        <div class="grid2">
+          <div class="mini"><h4>Bloque 1 · PEP 1 (50 %)</h4><p>Descriptiva, regresión, componentes principales y análisis discriminante.</p></div>
+          <div class="mini"><h4>Bloque 2 · PEP 2 (50 %)</h4><p>Análisis clúster, árboles (CART), random forest y otras técnicas.</p></div>
+        </div>
+        <p>Las pruebas son ejercicios de análisis de datos con tu portátil y R: preguntas tipo test de 1 punto sobre archivos como cuerpo.txt, cars.txt, fev.txt o Madrid_2021.txt. Hace falta un 5 en cada bloque; el bloque que no apruebes se recupera en el final de enero.</p>
+      </section>
+
+      <section id="ejercicios" class="lesson-card">
+        <h2>Ejercicios en R</h2>
+        <p>Las prácticas de clase ordenadas por tema, con enunciado, resultados para comprobar y el código de la solución.</p>
+        <div class="tiles">
+          <a class="tile" href="ejercicios.html#t1"><span class="subject-index">Temas 1 y 2</span><h3>Cuerpo, cars y fev</h3><p>Descriptiva, Tarea 1 de regresión, peso con transformaciones.</p></a>
+          <a class="tile" href="ejercicios.html#t3"><span class="subject-index">Temas 3 y 4</span><h3>Delitos, decatlón, tumores</h3><p>Componentes de USAcrime y Seúl; discriminante del sexo y de wdbc.</p></a>
+          <a class="tile" href="ejercicios.html#t5"><span class="subject-index">Temas 5 y 6</span><h3>Vinos, Madrid y casas</h3><p>Clúster de wine y Madrid 2021; árboles de houses, COVID y dígitos.</p></a>
+        </div>
+      </section>
+
+      <section id="simulacros" class="lesson-card">
+        <h2>Simulacros</h2>
+        <p>Preguntas reales de las PEC 1 y 2 (2022 y 2024), los finales de enero de 2022 y 2023 y el test de componentes de clase, con corrección y explicación al momento.</p>
+        <div class="tiles">
+          <a class="tile" href="simulacros.html#b1"><span class="subject-index">PEP 1</span><h3>Bloque 1 · mezcla</h3><p>12 preguntas al azar de los temas 1 a 4.</p></a>
+          <a class="tile" href="simulacros.html#b2"><span class="subject-index">PEP 2</span><h3>Bloque 2 · mezcla</h3><p>10 preguntas al azar de los temas 5 y 6.</p></a>
+          <a class="tile" href="simulacros.html#pec1-2024"><span class="subject-index">Examen completo</span><h3>PEC 1 · 2024</h3><p>La prueba entera, en orden.</p></a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="meta.js"></script>
+  <script src="sims.js"></script>
+  <script src="progress.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

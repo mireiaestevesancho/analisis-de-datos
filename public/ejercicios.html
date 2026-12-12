@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejercicios en R · Análisis de Datos</title>
+  <meta name="claude:search" content="Ejercicios resueltos en R de Análisis de Datos ordenados por tema: enunciados de las prácticas de clase, código de la solución para copiar y resultados clave para comprobar.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <script src="menu.js" defer></script>
+</head>
+<body class="study" style="--tc:#176854">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <aside class="sidebar" id="menu">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true">AD</span>
+      <span>Análisis de Datos<small>ETSII · UPM</small></span>
+    </a>
+    <nav aria-label="Estudio"><a href="index.html">Inicio</a><a href="index.html#temario">Temario</a><a href="ejercicios.html" aria-current="page">Ejercicios en R</a><a href="simulacros.html">Simulacros</a><a href="datos.html">Datos y código</a></nav>
+    <nav aria-label="Temas" class="navtemas">
+      <h2>Temas</h2><a href="tema0.html"><i class="dot" style="background:#3d4f66"></i>T0 · R desde cero</a><a href="tema1.html"><i class="dot" style="background:#2f6db3"></i>T1 · Descriptiva</a><a href="tema2.html"><i class="dot" style="background:#0f7d8c"></i>T2 · Regresión</a><a href="tema3.html"><i class="dot" style="background:#6d4bb3"></i>T3 · Componentes principales</a><a href="tema4.html"><i class="dot" style="background:#c2552f"></i>T4 · Análisis discriminante</a><a href="tema5.html"><i class="dot" style="background:#b07a0a"></i>T5 · Análisis clúster</a><a href="tema6.html"><i class="dot" style="background:#2c7a3f"></i>T6 · Árboles y random forest</a>
+    </nav>
+    <div class="sidebar-footer"><a href="https://cuartodegiti.es/">Cuarto de GITI</a></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false">Menú</button>
+      <span>Análisis de Datos</span>
+      <a href="https://cuartodegiti.es/">Cuarto de GITI</a>
+      <div class="readbar" aria-hidden="true"><i></i></div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <section class="study-hero">
+        <p class="eyebrow">Ejercicios en R</p>
+        <h1>Prácticas de clase resueltas</h1>
+        <p>Cada ejercicio trae el enunciado resumido, los resultados que tienes que obtener y el código de la solución, para que lo pruebes tú primero y luego compares. Los archivos de datos y los scripts completos están en <a href="datos.html" style="color:#a7ead5">Datos y código</a>.</p>
+        <div class="hero-facts"><span>Pon los .txt en la misma carpeta que tu script</span><span>Fija la semilla antes de sample, kmeans, rpart y randomForest</span></div>
+      </section>
+      <nav class="contents" aria-label="Temas"><strong>Ir a</strong><div><a href="#t1">T1 Descriptiva</a><a href="#t2">T2 Regresión</a><a href="#t3">T3 Componentes</a><a href="#t4">T4 Discriminante</a><a href="#t5">T5 Clúster</a><a href="#t6">T6 Árboles y RF</a></div></nav>
+
+      <section id="t1" class="lesson-card">
+        <h2>Tema 1 · Descriptiva</h2>
+        <article class="ex">
+          <h3>Práctica 8/9: descriptiva de cuerpo.txt</h3>
+          <p class="meta">Datos: cuerpo.txt · 13 preguntas</p>
+          <p>Cargar el archivo, describir peso y altura (media, mediana, desviación típica, histogramas, boxplot por sexo), comparar las medias de todas las variables entre sexos, matrices de correlaciones conjunta y por sexo, y explicar por qué una única correlación para toda la muestra puede engañar.</p>
+          <details><summary>Resultados para comprobar</summary>
+            <ul>
+              <li>507 individuos y 25 variables: 247 hombres y 260 mujeres.</li>
+              <li>Peso: media 69,15 kg, mediana 68,20, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> = 13,35. Altura: media 171,14 cm, mediana 170,30, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> = 9,41.</li>
+              <li>Los hombres pesan 17,54 kg más (+28,95 %), miden 12,87 cm más (+7,81 %) y son 2,90 años mayores.</li>
+              <li>Mayores diferencias relativas: peso, C_biceps, C_cintura, C_brazo, AP_pecho. Única variable mayor en mujeres: C_muslo (−1,2 %).</li>
+              <li>Pares cuya correlación más cambia entre sexos: A_rodilla–C_cintura y A_rodilla–C_abdomen (0,60 en mujeres frente a 0,24 en hombres); conjunta 0,53.</li>
+            </ul></details>
+          <details class="sol" data-src="codigo/solucion_practica_descriptiva_cuerpo.R"><summary>Solución completa en R</summary><pre class="r">Cargando…</pre></details>
+        </article>
+        <article class="ex">
+          <h3>Descriptiva de cars.txt</h3>
+          <p class="meta">Datos: cars.txt · 391 coches</p>
+          <p>Estructura de los datos, paso de mpg a consumo en litros cada 100 km (por linealidad), descriptiva por origen y por número de cilindros, y relaciones entre consumo, cilindrada, potencia y peso.</p>
+          <details class="sol" data-src="codigo/cars_descriptiva.R"><summary>Script de la práctica</summary><pre class="r">Cargando…</pre></details>
+        </article>
+        <article class="ex">
+          <h3>Tarea 1: medidas del cuerpo humano (apartados 1 a 5)</h3>
+          <p class="meta">Datos: cuerpo.txt</p>
+          <ol>
+            <li>Histograma de la altura, media y desviación típica. ¿Cuántas personas miden más de 180?</li>
+            <li>Boxplot de la altura de hombres y mujeres.</li>
+            <li>Dos histogramas (hombres arriba, mujeres abajo) con la misma escala.</li>
+            <li>Comparar medias de las medidas musculares (columnas 10 a 21): boxplot de la de mayor diferencia y de la que es mayor en mujeres.</li>
+            <li>Dispersión y correlaciones Peso–Altura, Peso–C_muslo y Altura–C_muslo, conjuntas y por sexo.</li>
+          </ol>
+          <details><summary>Resultados para comprobar</summary>
+            <ul><li>Altura: media 171,1 cm, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> = 9,4; 94 personas miden más de 180.</li>
+              <li>Mayor diferencia de medias: perímetro de hombros. Mayor en mujeres: C_muslo.</li>
+              <li>Correlaciones: Peso–Altura 0,72 (H 0,53; M 0,43); Peso–C_muslo 0,56 (H 0,77; M 0,86); Altura–C_muslo 0,12 (H 0,24; M 0,23).</li></ul></details>
+<pre class="r">dat = read.table("cuerpo.txt", header = TRUE)
+dat$sexo = factor(dat$sexo, labels = c("Mujer", "Hombre"))
+hist(dat$altura); mean(dat$altura); sd(dat$altura); sum(dat$altura &gt; 180)
+boxplot(dat$altura ~ dat$sexo, horizontal = TRUE, col = c("gold", "darkgreen"))
+par(mfrow = c(2, 1)); hom = dat$sexo == "Hombre"
+hist(dat$altura[hom], xlim = c(140, 200)); hist(dat$altura[!hom], xlim = c(140, 200))
+m1 = sapply(dat[hom, 10:21], mean); m2 = sapply(dat[!hom, 10:21], mean)
+cbind(Hombres = m1, Mujeres = m2, Dif = m1 - m2)
+plot(dat$peso ~ dat$altura, col = dat$sexo)
+cor(dat$peso, dat$altura); cor(dat$peso[hom], dat$altura[hom]); cor(dat$peso[!hom], dat$altura[!hom])</pre>
+        </article>
+      </section>
+
+      <section id="t2" class="lesson-card">
+        <h2>Tema 2 · Regresión</h2>
+        <article class="ex">
+          <h3>Tarea 1: peso con regresión múltiple (apartados 6 a 10)</h3>
+          <p class="meta">Datos: cuerpo.txt</p>
+          <ol start="6">
+            <li>Modelo Peso ~ Altura + Sexo. Interpreta cada parámetro.</li>
+            <li>Modelo Peso ~ C_muslo + Sexo. ¿Cuál de los dos es mejor?</li>
+            <li>Modelo con las medidas musculares, la altura y el sexo. Explica el coeficiente del sexo.</li>
+            <li>Eliminar variables con stepwise.</li>
+            <li>Diagnosis del modelo final.</li>
+          </ol>
+          <details><summary>Resultados para comprobar</summary>
+            <ul>
+              <li>Peso ~ Altura + Sexo: altura 0,713 kg/cm, hombres +8,37 kg a igual altura, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">s</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.00773em;">R</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = 8,80 kg, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> = 56,7 %. La ordenada (−56,9) no tiene sentido físico: está muy fuera del rango de estaturas.</li>
+              <li>Peso ~ C_muslo + Sexo: C_muslo 1,837 kg/cm, hombres +18,83 kg, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">s</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.00773em;">R</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = 5,87 kg, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> = 80,7 %. Es mejor.</li>
+              <li>Con todos los perímetros, altura y sexo: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> = 97,4 %, error 2,2 kg. El sexo deja de ser significativo y cambia de signo (−0,99, p = 0,59): a igualdad de medidas musculares no hay diferencias de peso entre sexos.</li>
+              <li>Diagnosis: ligera falta de linealidad, debida a que los residuos de hombres y mujeres se comportan distinto (se corrige con interacciones Sexo × medidas).</li>
+            </ul></details>
+<pre class="r">m1 = lm(peso ~ altura + sexo, data = dat); summary(m1)
+m2 = lm(peso ~ C_muslo + sexo, data = dat); summary(m2)
+m3 = lm(peso ~ ., data = dat[, c(10:21, 23, 24, 25)]); summary(m3)
+m4 = step(m3, trace = 0); summary(m4)
+par(mfrow = c(2, 2)); plot(m4)</pre>
+        </article>
+        <article class="ex">
+          <h3>Peso y medidas corporales: diagnosis y transformaciones</h3>
+          <p class="meta">Datos: cuerpo.txt · ejemplo completo de clase</p>
+          <p>Partiendo del modelo lineal con todas las variables, la diagnosis señala falta de linealidad y comportamiento distinto en hombres y mujeres. Se prueban interacciones con el sexo, un modelo log-log, Box-Cox y la raíz cúbica del peso (el peso es proporcional a un volumen), se comparan los modelos con validación cruzada dejando uno fuera, se estudia una observación atípica y se interpretan los coeficientes del modelo final en kg.</p>
+          <details class="sol" data-src="codigo/regresion_peso_medidas_corporales.R"><summary>Código completo</summary><pre class="r">Cargando…</pre></details>
+        </article>
+        <article class="ex">
+          <h3>Capacidad pulmonar (fev.txt)</h3>
+          <p class="meta">Datos: fev.txt · 654 jóvenes de 3 a 19 años</p>
+          <ol>
+            <li>Describe fev y compárala entre hombres y mujeres.</li>
+            <li>Relación entre ht, age y fev.</li>
+            <li>Compara fev, ht y age entre fumadores y no fumadores.</li>
+            <li>Regresión simple fev ~ ht y diagnosis; repetir con log(fev).</li>
+            <li>Regresión múltiple de log(fev) con el resto de variables y diagnosis.</li>
+          </ol>
+          <details><summary>Resultados para comprobar</summary>
+            <ul>
+              <li>Media de fev: mujeres 2,45 L, hombres 2,81 L. No fumadores 2,57 L, fumadores 3,28 L: los fumadores tienen <b>más</b> capacidad media porque son mayores y más altos. Solo al ajustar por edad y altura aparece el efecto negativo de fumar.</li>
+              <li>log(fev) ~ ht: pendiente 0,0521, t = 50,38, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> = 79,6 %, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">s</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.00773em;">R</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = 0,1508.</li>
+              <li>log(fev) ~ age + ht + sex + smoke: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> = 81,06 %, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord accent"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">s</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span></span></span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.00773em;">R</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> = 0,1455; smoke −0,046 (p = 0,028); sex +0,029 (p = 0,013).</li>
+              <li>Hombres con más de 10 años: 135.</li>
+            </ul></details>
+<pre class="r">f = read.table("fev.txt", header = TRUE)
+f$sex = factor(f$sex, labels = c("M", "H")); f$smoke = factor(f$smoke)
+tapply(f$fev, f$sex, mean); tapply(f$fev, f$smoke, mean); boxplot(f$fev ~ f$sex)
+psych::pairs.panels(f[, c("fev", "ht", "age")])
+m = lm(fev ~ ht, data = f); par(mfrow = c(2, 2)); plot(m)        # heterocedástico
+m2 = lm(log(fev) ~ ht, data = f); summary(m2); plot(m2)
+m3 = lm(log(fev) ~ ., data = f); summary(m3); plot(m3)</pre>
+        </article>
+        <article class="ex">
+          <h3>Otros enunciados de regresión (17 de septiembre)</h3>
+          <p class="meta">Datos: cars.txt, fev.txt, brains.txt, diamantes.txt</p>
+          <ul>
+            <li><b>cars.txt:</b> relacionar mpg (o el consumo 235,2/mpg) con peso, cilindrada, potencia y cilindros; comparar por origen. Conviene pasar origin a factor y revisar atípicos antes de modelar.</li>
+            <li><b>fev.txt:</b> modelo lineal con todas las variables, comprobar linealidad y homocedasticidad, repetir con log(fev).</li>
+            <li><b>diamantes.txt:</b> precio en función de los quilates; si no es lineal y homocedástico, usar log(price) y después también log(carat), interpretando los coeficientes en cada caso.</li>
+          </ul>
+          <p class="muted">El archivo diamantes.txt no venía en el material que me pasaste; brains.txt sí está en Datos.</p>
+        </article>
+      </section>
+
+      <section id="t3" class="lesson-card">
+        <h2>Tema 3 · Componentes principales</h2>
+        <article class="ex">
+          <h3>Ejercicio 1: delitos en Estados Unidos</h3>
+          <p class="meta">Datos: USAcrime.txt · 50 estados, 7 delitos por 100.000 habitantes</p>
+          <ol>
+            <li>Correlaciones y solución de dos componentes con <code>prinfact(x, 2)</code>. ¿Qué explica cada componente?</li>
+            <li>Biplot: qué son los puntos y las flechas; nombre de cada componente.</li>
+            <li>Delito mejor y peor explicado.</li>
+            <li>Nevada, Mississippi y North Dakota: qué esperas de cada uno según el biplot; compruébalo con los datos.</li>
+          </ol>
+          <details><summary>Resultados para comprobar</summary>
+            <ul>
+              <li>Todas las correlaciones positivas. Valores propios 4,115 y 1,239: 58,8 % + 17,7 % = 76,5 %.</li>
+              <li>Componente 1: nivel general de criminalidad (todos los pesos positivos). Componente 2: delitos contra la propiedad (AUTO, LARCENY) frente a violentos (MURDER, ASSAULT).</li>
+              <li>Mejor explicado MURDER (86,1 %), peor ROBBERY (65,0 %).</li>
+              <li>Nevada: score más alto en la componente 1 (mucha delincuencia de todo tipo). North Dakota: el más bajo (−4,00). Mississippi: muy alto en la componente 2 (más delitos violentos que contra la propiedad).</li>
+            </ul></details>
+<pre class="r">source("prinfact.R")
+dat = read.table("USAcrime.txt", header = TRUE)
+row.names(dat) = dat$STATE; x = dat[, -1]
+round(cor(x), 2)
+sol = prinfact(x, 2); sol$loadings; sol$variances
+m = princomp(x, cor = TRUE); biplot(m); abline(h = 0, v = 0, lty = 2)
+sol$scores[c("Nevada", "Mississippi", "NorthDakota"), 1:2]
+x[c("Nevada", "Mississippi", "NorthDakota"), ]; colMeans(x)</pre>
+        </article>
+        <article class="ex">
+          <h3>Ejercicio 2: decatlón de Seúl 1988</h3>
+          <p class="meta">Datos: SEOUL1988.txt · 34 atletas, 10 pruebas</p>
+          <p>Se pasan los tiempos a velocidades (V100 = 100/T100, etc.) para que en todas las pruebas «más sea mejor». Solución de dos componentes, biplot, pruebas mejor y peor explicadas, y los atletas 17 (Mikael Olander) y 34 (Damber Kunwar).</p>
+          <details><summary>Resultados para comprobar</summary>
+            <ul>
+              <li>Dos componentes: 49,6 % + 20,8 % = 70,4 %; con tres, 77,9 %. Explican menos que en USAcrime porque las pruebas forman grupos distintos.</li>
+              <li>Mejor explicadas: SHOT_P (85,2 %), DISCUS (83,1 %), T400 (80,9 %). Peor: HIGH_J (35,8 %); el tercer componente es casi solo salto de altura.</li>
+              <li>Componente 1: calidad global del atleta. Componente 2: piernas (carreras, longitud) frente a brazos (lanzamientos).</li>
+              <li>El atleta 34 es el último en nueve de las diez pruebas: observación atípica que conviene quitar y repetir.</li>
+            </ul></details>
+<pre class="r">dat = read.table("SEOUL1988.txt", header = TRUE)
+dat$T100 = 100 / dat$T100; dat$T110 = 110 / dat$T110
+dat$T400 = 400 / dat$T400; dat$T1500 = 1500 / dat$T1500
+x = dat[, c("T100", "T110", "T400", "T1500", "LONG", "HIGH_J", "POLE", "SHOT_P", "DISCUS", "JAVELIN")]
+sol = prinfact(x, 2); sol$loadings; sol$variances
+plot(princomp(x, cor = TRUE), type = "lines"); biplot(princomp(x, cor = TRUE))
+prinfact(x, 3)$loadings</pre>
+        </article>
+        <article class="ex">
+          <h3>Ejercicio: componentes del cuerpo humano</h3>
+          <p class="meta">Datos: cuerpo.txt · 12 perímetros, por sexo</p>
+          <p>Matriz de correlaciones de las 12 medidas de contorno para mujeres y para hombres, PCA de cada grupo con dos componentes, variables mejor y peor explicadas, e interpretación del gráfico de scores.</p>
+          <details><summary>Resultados para comprobar</summary>
+            <ul>
+              <li>Mujeres: correlaciones entre 0,48 y 0,90; las más altas Muslo–Cadera (0,904), Biceps–Brazo (0,868), Cintura–Pecho (0,859). Dos componentes: 80,2 %. Mejor explicada C_cintura (89 %), peor C_hombros (70,2 %).</li>
+              <li>Hombres: más altas Cintura–Abdomen (0,882), Brazo–Biceps (0,865), Pecho–Hombros (0,835). Dos componentes: 72,9 %. Mejor C_brazo (87,8 %), peor C_tobillo (54,7 %).</li>
+              <li>Componente 1: tamaño. Componente 2 en mujeres: tronco (pecho, cintura, abdomen) frente a extremidades; en hombres: hombros y brazos frente a tronco y rodilla.</li>
+            </ul></details>
+<pre class="r">dat = read.table("cuerpo.txt", header = TRUE)
+dat0 = dat[dat$sexo == 0, 10:21]; dat1 = dat[dat$sexo == 1, 10:21]
+round(cor(dat0), 3); pairs(dat0)
+m0 = prinfact(dat0, 2); m0$loadings; m0$variances
+biplot(princomp(dat0, cor = TRUE))
+m1 = prinfact(dat1, 2); m1$loadings; m1$variances</pre>
+        </article>
+        <article class="ex">
+          <h3>Elecciones Comunidad de Madrid 2021 (componentes)</h3>
+          <p class="meta">Datos: madrid_2021.txt · porcentaje sobre el censo por barrio</p>
+          <p>PCA de vox, pp, cs, psoe, masmadrid, podemos, otros y abstención: solución de dos componentes, número de componentes con el gráfico del codo y gráfico de scores con el nombre de cada barrio.</p>
+<pre class="r">m = read.table("madrid_2021.txt", header = TRUE)
+x = m[, c("vox", "pp", "cs", "psoe", "masmadrid", "podemos", "otros", "abstencion")]
+row.names(x) = m$barrio
+sol = prinfact(x, 2); sol$loadings; sol$variances
+plot(princomp(x, cor = TRUE), type = "lines")
+plot(sol$scores[, 1], sol$scores[, 2]); text(sol$scores[, 1], sol$scores[, 2], m$barrio, cex = 0.6)</pre>
+        </article>
+        <p><a href="simulacros.html#cp">Test de componentes principales de clase (10 preguntas) →</a></p>
+      </section>
+
+      <section id="t4" class="lesson-card">
+        <h2>Tema 4 · Análisis discriminante</h2>
+        <article class="ex">
+          <h3>Sexo a partir de las medidas esqueléticas</h3>
+          <p class="meta">Datos: cuerpo.txt · 9 variables A_</p>
+          <p>Diferencias variable a variable, función de Fisher, hipótesis (normalidad y test M de Box), <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> de Hotelling, ajuste con lda y ldaPlus, interpretación de los coeficientes, regla de clasificación, tabla de confusión, validación cruzada y comparación con el cuadrático.</p>
+          <details><summary>Resultados para comprobar</summary>
+            <ul>
+              <li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> = 12,69 (D = 3,56); <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> = 1607,1; F = 175,74 con (9, 497) g.l.</li>
+              <li>Autovalor 3,18; correlación canónica 0,872; lambda de Wilks 0,2391. Centroides: mujer −1,735, hombre 1,827.</li>
+              <li>A_cade y A_pelvis tienen coeficiente negativo pero correlación positiva con LD1 (efecto supresor): la función mide forma, no tamaño.</li>
+              <li>Acierto aparente 96,25 %; con validación cruzada 96,06 %. AUC = 0,9916. El QDA no mejora en validación.</li>
+            </ul></details>
+<pre class="r">library(MASS); library(multiUS)
+cuerpo = read.table("cuerpo.txt", header = TRUE)
+esq = grep("^A", names(cuerpo), value = TRUE); X = cuerpo[, esq]
+sexo = factor(cuerpo$sexo, levels = c(0, 1), labels = c("mujer", "hombre"))
+BoxMTest(X, sexo)
+m.lda = lda(sexo ~ ., data = data.frame(X, sexo = sexo))
+tab = table(Real = sexo, Predicho = predict(m.lda)$class); sum(diag(tab)) / 507
+m.cv = lda(sexo ~ ., data = data.frame(X, sexo = sexo), CV = TRUE)
+sum(diag(table(sexo, m.cv$class))) / 507
+m.plus = ldaPlus(x = X, grouping = sexo)
+m.plus$standCoefWithin; m.plus$corr; m.plus$centroids; m.plus$eigModel; m.plus$sigTest
+m.qda = qda(sexo ~ ., data = data.frame(X, sexo = sexo))</pre>
+        </article>
+        <article class="ex">
+          <h3>Tarea 2: componentes y discriminante con los 12 perímetros</h3>
+          <p class="meta">Datos: cuerpo.txt</p>
+          <p>Función discriminante y estandarizada para hombres y mujeres con los 12 perímetros; las 5 variables con más peso; gráfico de puntuaciones; matriz de confusión; validación repitiendo 100 veces una partición 75 % / 25 %.</p>
+          <details><summary>Resultados para comprobar</summary>
+            <ul>
+              <li>Más peso: C_cintura (+), C_brazo (+), C_hombros (+), C_abdomen (−) y C_muslo (−). A igualdad del resto, un muslo o un abdomen grandes indican mujer.</li>
+              <li>Centroides −2,25 (mujer) y 2,37 (hombre). Confusión: 257 de 260 mujeres y 243 de 247 hombres bien; 7 errores (1,4 %).</li>
+              <li>Validación con 100 repeticiones: error medio 1,95 %.</li>
+            </ul></details>
+<pre class="r">set.seed(7543); n = nrow(dat); errores = NULL
+for (k in 1:100) {
+  mue = sample(1:n, round(0.75 * n))
+  mod = lda(sexo ~ ., data = dat[mue, c(10:21, 25)])
+  pre = predict(mod, newdata = dat[-mue, ])
+  tp = table(dat$sexo[-mue], pre$class)
+  errores[k] = (tp[1, 2] + tp[2, 1]) / sum(tp)
+}
+mean(errores)</pre>
+        </article>
+        <article class="ex">
+          <h3>Clasificación de tumores</h3>
+          <p class="meta">Datos: wdbc.txt · 569 tumores, benignos (B) y malignos (M)</p>
+          <ol><li>Función discriminante e interpretación de los coeficientes.</li><li>Contraste de diferencias entre los dos tipos.</li><li>Gráfico de puntuaciones.</li><li>Variables más importantes.</li><li>Clasificación y tabla de aciertos.</li></ol>
+          <details><summary>Resultados para comprobar</summary>
+            <ul>
+              <li>Coeficiente mayor sin estandarizar: concave_points (28,5), que no por eso es la más importante. Estandarizados: radius, perimeter, area y concave_points.</li>
+              <li>radius, perimeter y area están muy correlacionadas: signos difíciles de interpretar (efectos marginales).</li>
+              <li>Selección paso a paso (greedy.wilks): concave_points, texture, radius, area, perimeter, symmetry, concavity y smoothness. Sobran compactness y fractal_dimension.</li>
+              <li>Acierto 93,85 % (error 6,15 %); con validación dejando uno fuera, 93,5 %.</li>
+            </ul></details>
+<pre class="r">library(MASS); library(klaR); library(candisc)
+dat = read.table("wdbc.txt", header = TRUE)
+m1 = lda(diagnosis ~ ., data = dat[, 2:12])
+m1$scaling * sapply(dat[, 3:12], sd)          # coeficientes estandarizados (sd total)
+summary(manova(as.matrix(dat[, 3:12]) ~ dat$diagnosis))
+plot(m1)
+greedy.wilks(diagnosis ~ ., data = dat[, 2:12])
+m5 = lda(diagnosis ~ concave_points + texture + radius + area + perimeter + symmetry + concavity + smoothness, data = dat)
+table(Obs = dat$diagnosis, Prev = predict(m5)$class)</pre>
+        </article>
+        <article class="ex">
+          <h3>Cráneos egipcios (propuesto)</h3>
+          <p class="meta">Datos: craneos.txt · 4 medidas, 5 periodos de 30 cráneos</p>
+          <p>¿Hay diferencias significativas entre periodos? ¿Qué dimensiones han variado más? ¿Permite el modelo clasificar bien por periodo?</p>
+          <details><summary>Resultados para comprobar</summary>
+            <ul><li>Solo la primera función discriminante es significativa (lambda de Wilks).</li><li>Las medidas que más pesan son la anchura del cráneo y la mandíbula.</li><li>Solo se clasifica bien el 32,7 %: hay diferencias significativas, pero los periodos se solapan mucho.</li></ul></details>
+        </article>
+      </section>
+
+      <section id="t5" class="lesson-card">
+        <h2>Tema 5 · Análisis clúster</h2>
+        <article class="ex">
+          <h3>Clúster jerárquico: 178 vinos</h3>
+          <p class="meta">Datos: wine.txt · 13 variables químicas; Type solo para evaluar al final</p>
+          <p>Escalas y estandarización, distancias a mano entre vinos, matriz de distancias de 8 vinos, primeras fusiones con enlace simple y completo, comparación de cuatro métodos de encadenamiento, número de grupos a partir de las alturas, k-means y comparación con la variedad real.</p>
+          <details><summary>Resultados para comprobar</summary>
+            <ul><li>La desviación típica de Proline (315) es unas 2500 veces la de Nonflavanoids (0,12): sin estandarizar, la distancia entre dos vinos es casi solo diferencia de prolina.</li><li>Con datos estandarizados, distancia euclídea y ward.D, la solución de 3 grupos reproduce casi las tres variedades: 164 de 178 vinos (92 %) caen con los de su variedad; los 14 restantes son de la variedad 2 (<code>table(Type, grupos)</code>).</li></ul></details>
+          <details class="sol" data-src="codigo/cluster_wine.R"><summary>Código de la solución</summary><pre class="r">Cargando…</pre></details>
+        </article>
+        <article class="ex">
+          <h3>Gastos provinciales</h3>
+          <p class="meta">Datos: gastos.csv · 6 grupos de gasto, 52 provincias</p>
+          <p>Ward sobre datos estandarizados y 3 grupos: gasto alto (Baleares, Barcelona, Gerona, Guipúzcoa, Huesca, Madrid, Navarra, Santander, Vizcaya, Zaragoza), medio y bajo. Repetir con k-means (<code>nstart = 25</code>) y elegir K con el codo (<code>fviz_nbclust</code>).</p>
+<pre class="r">gastos = read.csv("gastos.csv", header = TRUE)
+dat0 = gastos[, 3:8]; row.names(dat0) = gastos$PROVINC
+fit = hclust(dist(scale(dat0)), method = "ward.D"); plot(fit)
+groups = cutree(fit, k = 3); rect.hclust(fit, k = 3, border = "red")
+aggregate(dat0, list(g = groups), mean)
+k3 = kmeans(dat0, centers = 3, nstart = 25); table(groups, k3$cluster)
+factoextra::fviz_nbclust(dat0, kmeans, method = "wss")</pre>
+        </article>
+        <article class="ex">
+          <h3>Ejercicio 2: Madrid 2021 (datos sin estandarizar)</h3>
+          <p class="meta">Datos: madrid_2021.txt · 131 barrios</p>
+          <ol>
+            <li>Boxplot múltiple de los porcentajes.</li>
+            <li>Correlaciones y gráficos de dispersión.</li>
+            <li>Dendrograma con distancia euclídea y ward.D2; solución de 3 clústeres y tamaños.</li>
+            <li>Medias por clúster, boxplots de pp, psoe y abstención, nombre de cada clúster y barrios del de más voto al PP; <code>fviz_cluster</code> con nombres.</li>
+            <li>k-means con 3 grupos (<code>nstart = 25</code>, con semilla) y tamaños.</li>
+            <li>Comparar hclust y kmeans.</li>
+            <li>kmeans con 3, 4 y 5 grupos.</li>
+          </ol>
+<pre class="r">m = read.table("madrid_2021.txt", header = TRUE)
+x = m[, c("vox", "pp", "cs", "psoe", "masmadrid", "podemos", "otros", "abstencion")]
+row.names(x) = m$barrio
+boxplot(x); round(cor(x), 2); pairs(x)
+h = hclust(dist(x), method = "ward.D2"); plot(h)
+g = cutree(h, 3); table(g); aggregate(x, list(g = g), mean)
+rownames(x)[g == which.max(tapply(x$pp, g, mean))]
+factoextra::fviz_cluster(list(data = x, cluster = g))
+set.seed(123); k = kmeans(x, 3, nstart = 25); k$size; table(g, k$cluster)</pre>
+        </article>
+      </section>
+
+      <section id="t6" class="lesson-card">
+        <h2>Tema 6 · Árboles y random forest</h2>
+        <article class="ex">
+          <h3>Práctica I y II: precio de la vivienda en Seattle</h3>
+          <p class="meta">Datos: houses.txt · 1696 pisos · semilla 2026 para train (80 %) y test</p>
+          <p>Descriptiva, criterio de partición calculado a mano (RSS para todos los cortes de m2, dorm y aseos; particiones de cent y punt), comprobación con rpart, hojas y <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>, importancia de las variables, tabla printcp, reglas del mínimo y 1-ES, poda y dependencia de la semilla. En la práctica II: log(m2), log(precio), punt numérica y comparación en test.</p>
+          <details class="sol" data-src="codigo/soluciones_houses.R"><summary>Soluciones de las prácticas I y II</summary><pre class="r">Cargando…</pre></details>
+          <details class="sol" data-src="codigo/arbol_houses_simple.R"><summary>Árbol de houses (versión corta de clase)</summary><pre class="r">Cargando…</pre></details>
+          <details class="sol" data-src="codigo/bosque_houses.R"><summary>Regresión, árbol y random forest comparados</summary><pre class="r">Cargando…</pre></details>
+        </article>
+        <article class="ex">
+          <h3>Árbol de regresión del peso</h3>
+          <p class="meta">Datos: cuerpo.txt</p>
+          <details class="sol" data-src="codigo/arbol_cuerpo.R"><summary>Código de clase</summary><pre class="r">Cargando…</pre></details>
+        </article>
+        <article class="ex">
+          <h3>Árbol de clasificación del sexo (clase del 9 de diciembre)</h3>
+          <p class="meta">Datos: cuerpo.txt</p>
+          <p>Árbol con dos variables, crecer mucho y podar con la regla 1-ES, predicción y tabla de confusión, partición en 400 / 107.</p>
+          <details><summary>Resultados para comprobar</summary>
+            <ul><li>Root node error 247/507 = 0,487. Primera partición: rel error 0,194 (9,5 % mal clasificados).</li><li>Con <code>set.seed(1)</code> la regla 1-ES elige cp = 0,004049: árbol de 5 hojas.</li></ul></details>
+          <details class="sol" data-src="codigo/arbol_clasificacion_cuerpo.R"><summary>Código de clase</summary><pre class="r">Cargando…</pre></details>
+        </article>
+        <article class="ex">
+          <h3>Tarea 4: COVID-19</h3>
+          <p class="meta">Datos: train_covid.txt (351 pacientes) y test_covid.txt (110)</p>
+          <p>Árbol de clasificación de Outcome con LDH, hs_CRP y Lymphocyte (cp = 0,0001), explicación de printcp, evaluación en test y random forest con <code>set.seed(1122)</code>.</p>
+          <details><summary>Resultados para comprobar</summary>
+            <ul><li>3 particiones y 4 hojas: LDH &lt; 342, después hs_CRP &lt; 41 y Lymphocyte ≥ 14. Con LDH ≥ 342 muere el 97 %.</li><li>Root node error 0,453. Con la primera partición se cometen 13 errores de 351 (rel error 0,082, CP 0,918).</li><li>Random forest: error OOB 3,13 %.</li></ul></details>
+          <p class="muted">Los archivos train_covid.txt y test_covid.txt no venían en el material; el enunciado y los resultados están en el tema 6 de tus apuntes.</p>
+        </article>
+        <article class="ex">
+          <h3>Tarea 2: demanda eléctrica (árboles, random forest y clúster)</h3>
+          <p class="meta">Datos: demanda diaria y horaria de 2023 (no incluidos en el material)</p>
+          <ul>
+            <li>Regresión con tem (R² 0,002) y con tem + tem² (0,38); el árbol da 0,444 en ambos casos.</li>
+            <li>Test desde el 01/02/2023: lineal R² 0,93; árbol 0,85; árbol podado (cp = 0,016) 0,82; random forest 0,96. Variables más importantes: ret7, ret1, sab y dom.</li>
+            <li>k-means con 2 grupos (<code>set.seed(123)</code>, <code>nstart = 25</code>) sobre el perfil de 24 horas: laborables frente a sábados y domingos (más festivos).</li>
+          </ul>
+        </article>
+      </section>
+
+    </main>
+  </div>
+  <script src="meta.js"></script>
+  <script src="sims.js"></script>
+  <script src="progress.js"></script>
+  <script src="tema.js"></script>
+</body>
+</html>

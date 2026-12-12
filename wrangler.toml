@@ -1,7 +1,10 @@
-# Configuración de Cloudflare Pages
+# Configuración del Worker de Cloudflare (web + inicio de sesión con Google)
 name = "analisis-de-datos"
-pages_build_output_dir = "public"
+main = "worker.js"
 compatibility_date = "2026-01-01"
+
+[assets]
+directory = "./public"
 
 [[d1_databases]]
 binding = "DB"
@@ -9,5 +12,5 @@ database_name = "analisis-de-datos"
 database_id = "13ec5543-2228-4e1c-8d22-91eeb8c9958e"
 
 [vars]
-# ID de cliente de Google (lo pondremos en el paso 4)
+# ID de cliente de Google (lo pondremos en el paso de Google)
 GOOGLE_CLIENT_ID = ""

@@ -159,7 +159,7 @@ const POOL = {
     code: 'summary(lm(log(fev) ~ ht, data = f))'},
   fev_descr: {t: 1, q: '<b>fev.txt</b> (sex: 0 mujer, 1 hombre; smoke: 0 no, 1 sí). Solo con descriptiva básica, ¿cuántas son verdaderas?' + L(['La fev media de los hombres es menor que la de las mujeres', 'El rango intercuartílico de la fev de mujeres es mayor que el de hombres', 'La fev media de los no fumadores es mayor que la de los fumadores', 'El 60 % de los fumadores son hombres']),
     opts: CUANTAS, ok: 0,
-    why: 'Medias: hombres 2.81, mujeres 2.45; RIC: mujeres 1.04, hombres 1.53; no fumadores 2.57, fumadores 3.28; de los fumadores, el 40 % son hombres. Ninguna es verdadera.<p class="src">Atención: tanto la hoja corregida del examen como el «documento mágico» marcan 2, pero sus propias salidas de R (2.812 frente a 2.451 y 3.277 frente a 2.566) contradicen esas dos afirmaciones. Los fumadores tienen más capacidad media porque son mayores y más altos.</p>',
+    why: 'Medias: hombres 2.81, mujeres 2.45; RIC: mujeres 1.04, hombres 1.53; no fumadores 2.57, fumadores 3.28; de los fumadores, el 40 % son hombres. Ninguna es verdadera.<p class="src">La PEC 1 resuelta oficial da 0, igual que R. Una hoja corregida y el «documento mágico» marcaban 2, pero sus propias salidas (2.812 frente a 2.451 y 3.277 frente a 2.566) contradicen esas dos afirmaciones. Los fumadores tienen más capacidad media porque son mayores y más altos.</p>',
     code: 'tapply(f$fev, f$sex, mean); tapply(f$fev, f$sex, IQR)\ntapply(f$fev, f$smoke, mean)\nprop.table(table(f$smoke, f$sex), 1)'},
   fev_edad: {t: 1, q: '<b>fev.txt</b>: número de hombres con edad mayor que 10 años.',
     opts: ['139', '307', '135', '5', '163'], ok: 2,

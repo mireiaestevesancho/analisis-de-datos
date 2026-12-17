@@ -40,6 +40,7 @@
   // Código y salida de R de la pregunta (como en el examen)
   function salida(qid, q) {
     const o = (typeof SIM_OUT !== 'undefined') ? SIM_OUT[qid] : null;
+    if (!o && !q.code) return '';
     if (!o) return `<details class="qcode"><summary>Código R</summary><pre>${esc(q.code)}</pre></details>`;
     const nota = o.ldaplus ? '<p class="rnote">ldaPlus no está disponible aquí: su salida está calculada con R base (MASS) y da los mismos números. El signo de cada función discriminante es arbitrario.</p>'
       : o.sin_datos ? '<p class="rnote">Faltan los datos de este ejercicio: se muestran los resultados de la tarea.</p>' : '';

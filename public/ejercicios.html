@@ -275,6 +275,85 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 Residual standard error: 0.1455 on 649 degrees of freedom
 Multiple R-squared:  0.8106,	Adjusted R-squared:  0.8095 
 F-statistic: 694.6 on 4 and 649 DF,  p-value: &lt; 2.2e-16</pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>Los fumadores tienen más fev medio que los no fumadores (3,28 frente a 2,57). ¿Significa que fumar mejora la capacidad pulmonar?</p><details class="ans"><summary>Ver respuesta</summary><p>No. Los fumadores son mayores (13,5 frente a 9,5 años) y más altos (66,0 frente a 60,6). La comparación está confundida por la edad y la altura.</p></details></li><li><p>Modelo log(fev) ~ ht: interpreta la pendiente.</p><details class="ans"><summary>Ver respuesta</summary><p>Cada pulgada más de altura multiplica fev por <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span><span class="mpunct mtight">,</span><span class="mord mtight">0521</span></span></span></span></span></span></span></span></span></span></span></span> ≈ 1,053: aumenta un 5,3 % aproximadamente.</p></details></li><li><p>¿Qué porcentaje de la variabilidad de log(fev) explica la altura sola?</p><details class="ans"><summary>Ver respuesta</summary><p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> = 79,56 %.</p></details></li><li><p>Modelo completo: ¿cuál es ahora el efecto de fumar? ¿Es significativo?</p><details class="ans"><summary>Ver respuesta</summary><p>Coeficiente −0,046: a igual edad, altura y sexo, fumar reduce fev un 4,5 % aproximadamente (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">0</span><span class="mpunct mtight">,</span><span class="mord mtight">046</span></span></span></span></span></span></span></span></span></span></span></span> ≈ 0,955). Es significativo al 5 % (p = 0,028).</p></details></li><li><p>¿Cuántos grados de libertad tiene el residuo del modelo completo y por qué?</p><details class="ans"><summary>Ver respuesta</summary><p>649 = 654 datos − 5 parámetros (ordenada + 4 coeficientes).</p></details></li></ol></article>
+        <article class="ex rex" id="ex-tarea1a"><h3>Tarea 1 (parte A): tiempo de descarga en el autobús</h3><p class="meta">Datos: autobus.txt · 60 vídeos · enunciado y solución oficial · <span class="rtag">Salida de R real</span></p><p>Tiempo de descarga (s) de vídeos de YouTube en el autobús según la longitud (min), la resolución, el navegador (1 Chrome, 2 Firefox, 3 Opera) y el alumno que mide. α = 0,05.</p><div class="rbox"><div class="rbox-h"><span>Código y salida de R</span><small>Así te la dan en el examen</small></div><pre class="r">dat = read.table("autobus.txt", header = TRUE)
+quantile(dat$tiempo)</pre><pre class="rout-o" aria-label="Salida de R">      0%      25%      50%      75%     100% 
+135.2400 202.1925 249.5650 258.9725 279.0300 </pre><pre class="r">dat$navegador = factor(dat$navegador); dat$alumno = factor(dat$alumno)
+mod = lm(tiempo ~ longitud, data = dat)
+summary(mod)
+confint(mod)</pre><pre class="rout-o" aria-label="Salida de R">Call:
+lm(formula = tiempo ~ longitud, data = dat)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-98.76 -29.83  18.79  27.47  44.96 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)  212.159     25.973   8.169  3.2e-11 ***
+longitud       2.401      3.471   0.692    0.492    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 41.91 on 58 degrees of freedom
+Multiple R-squared:  0.008178,	Adjusted R-squared:  -0.008922 
+F-statistic: 0.4783 on 1 and 58 DF,  p-value: 0.492
+
+               2.5 %     97.5 %
+(Intercept) 160.1694 264.149431
+longitud     -4.5477   9.348723</pre><pre class="r">mod2 = lm(tiempo ~ ., data = dat)
+summary(mod2)</pre><pre class="rout-o" aria-label="Salida de R">Call:
+lm(formula = tiempo ~ ., data = dat)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-18.2106  -7.5529   0.4909   6.5255  20.9813 
+
+Coefficients:
+             Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept) -0.665719   9.688341  -0.069  0.94548    
+longitud     6.022741   0.905008   6.655 1.76e-08 ***
+resolucion   0.296997   0.009423  31.519  &lt; 2e-16 ***
+navegador2   1.774337   3.113428   0.570  0.57120    
+navegador3  -8.716105   3.140444  -2.775  0.00764 ** 
+alumnoC     -2.300873   3.614329  -0.637  0.52718    
+alumnoM     -0.927133   3.681506  -0.252  0.80216    
+alumnoP     -2.561983   3.695323  -0.693  0.49120    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 9.832 on 52 degrees of freedom
+Multiple R-squared:  0.9511,	Adjusted R-squared:  0.9445 
+F-statistic: 144.4 on 7 and 52 DF,  p-value: &lt; 2.2e-16</pre><pre class="r">mod3 = lm(tiempo ~ longitud + resolucion + navegador, data = dat)
+summary(mod3)</pre><pre class="rout-o" aria-label="Salida de R">Call:
+lm(formula = tiempo ~ longitud + resolucion + navegador, data = dat)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-19.0964  -7.7431   0.4417   5.4517  21.4797 
+
+Coefficients:
+             Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept) -1.924459   9.028871  -0.213  0.83200    
+longitud     5.999542   0.813339   7.376 9.12e-10 ***
+resolucion   0.296963   0.009207  32.253  &lt; 2e-16 ***
+navegador2   1.771376   3.046497   0.581  0.56331    
+navegador3  -8.705641   3.069194  -2.836  0.00637 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 9.622 on 55 degrees of freedom
+Multiple R-squared:  0.9504,	Adjusted R-squared:  0.9468 
+F-statistic: 263.6 on 4 and 55 DF,  p-value: &lt; 2.2e-16</pre><pre class="r">dat$navegador = relevel(dat$navegador, ref = "2")
+mod3b = lm(tiempo ~ longitud + resolucion + navegador, data = dat)
+coef(summary(mod3b))[4:5, ]</pre><pre class="rout-o" aria-label="Salida de R">             Estimate Std. Error    t value    Pr(&gt;|t|)
+navegador1  -1.771376   3.046497 -0.5814469 0.563314818
+navegador3 -10.477017   3.079429 -3.4022599 0.001252302</pre><pre class="r">new = data.frame(longitud = 5, resolucion = 360, navegador = "1")
+predict(mod3, new, interval = "prediction")
+max(abs(residuals(mod3))); which.max(abs(residuals(mod3)))</pre><pre class="rout-o" aria-label="Salida de R">     fit      lwr     upr
+1 134.98 114.1709 155.789
+[1] 21.47967
+27 
+27 </pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>Da la mediana y los cuartiles del tiempo. ¿Es simétrica la distribución?</p><details class="ans"><summary>Ver respuesta</summary><p>Q1 = 202,19 s, mediana 249,57 s y Q3 = 258,97 s. La mediana está mucho más cerca de Q3 que de Q1: distribución asimétrica, con la cola hacia los tiempos bajos.</p></details></li><li><p>Escribe el modelo simple tiempo ~ longitud. ¿Es significativa la longitud?</p><details class="ans"><summary>Ver respuesta</summary><p>tiempo = 212,2 + 2,40·longitud. No es significativa: p = 0,49, y el IC del 95 % (−4,55; 9,35) contiene el 0. R² = 0,8 %.</p></details></li><li><p>Con todas las variables, ¿qué cambia respecto al modelo simple?</p><details class="ans"><summary>Ver respuesta</summary><p>Ahora la longitud sí es significativa (6,02 s más por minuto, p ≈ 2·10⁻⁸): antes quedaba tapada por la resolución, que es la que más explica (0,297 s por unidad). R² pasa al 95,1 %. El alumno no es significativo.</p></details></li><li><p>¿Se puede mejorar el modelo quitando algún regresor?</p><details class="ans"><summary>Ver respuesta</summary><p>Sí, se quita alumno: el R² ajustado sube de 0,9445 a 0,9468 y el error típico baja de 9,83 a 9,62 s.</p></details></li><li><p>¿Qué navegadores son significativamente distintos?</p><details class="ans"><summary>Ver respuesta</summary><p>Opera frente a Chrome (−8,71 s, p = 0,006) y Opera frente a Firefox (−10,48 s, p = 0,001). Chrome y Firefox no difieren (p = 0,56).</p></details></li><li><p>Da el intervalo de predicción al 95 % para un vídeo de 5 minutos, resolución 360, con Chrome.</p><details class="ans"><summary>Ver respuesta</summary><p>134,98 s, entre 114,17 y 155,79 s.</p></details></li><li><p>¿Qué observación tiene el residuo más grande?</p><details class="ans"><summary>Ver respuesta</summary><p>La 27, con un residuo de 21,48 s en valor absoluto.</p></details></li></ol></article>
         <article class="ex rex" id="ex-cars_reg"><h3>Regresión del consumo de los coches</h3><p class="meta">Datos: cars.txt · ejercicios del 17 de septiembre · <span class="rtag">Salida de R real</span></p><p>Consumo (L/100 km = 235,2/mpg) en función del peso, la potencia y el origen.</p><div class="rbox"><div class="rbox-h"><span>Código y salida de R</span><small>Así te la dan en el examen</small></div><pre class="r">cars = read.table("cars.txt", header = TRUE)
 cars$origin = factor(cars$origin, labels = c("USA", "Europa", "Japon"))
 cars$consumo = 235.2 / cars$mpg
@@ -448,6 +527,73 @@ Palomeras Sureste  -3.64   0.04
 Castellana          5.25   2.08
 El Plantio          5.30   1.52
 Valdemarin          6.48   1.92</pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>¿Cuánta información recogen dos componentes?</p><details class="ans"><summary>Ver respuesta</summary><p>72,4 % + 15,9 % = 88,2 %.</p></details></li><li><p>Interpreta la componente 1.</p><details class="ans"><summary>Ver respuesta</summary><p>Positiva en pp (0,99), vox (0,90) y cs (0,60); negativa en psoe, masmadrid, podemos, otros y abstención: un eje derecha frente a izquierda y abstención. En los barrios con score alto se vota mucho a la derecha.</p></details></li><li><p>¿Y la componente 2?</p><details class="ans"><summary>Ver respuesta</summary><p>Muy negativa en cs (−0,76) y masmadrid (−0,53) y positiva en abstención (0,57): separa los barrios con mucha abstención de los que votan a Cs y Más Madrid.</p></details></li><li><p>¿Qué barrios son los extremos de la componente 1?</p><details class="ans"><summary>Ver respuesta</summary><p>Por arriba Valdemarín (6,48), El Plantío y Castellana: voto muy de derechas. Por abajo Entrevías (−4,16), Palomeras Bajas y Palomeras Sureste: voto de izquierdas y más abstención.</p></details></li><li><p>¿Qué variable está peor representada?</p><details class="ans"><summary>Ver respuesta</summary><p>otros (comunalidad 0,731).</p></details></li></ol></article>
+        <article class="ex rex" id="ex-tarea1b_prot"><h3>Tarea 1 (parte B): proteínas en Europa</h3><p class="meta">Datos: proteinas.txt · 25 países, 9 fuentes de proteína · solución oficial · <span class="rtag">Salida de R real</span></p><p>Consumo de proteínas por tipo de alimento en los países europeos hacia 1970. Componentes principales con datos estandarizados.</p><div class="rbox"><div class="rbox-h"><span>Código y salida de R</span><small>Así te la dan en el examen</small></div><pre class="r">source("prinfact.R")
+d0 = read.table("proteinas.txt", header = TRUE)
+d = d0[, 2:10]; rownames(d) = d0$Pais
+d = d[, c(1, 2, 5, 3, 4, 7, 9, 6, 8)]      # orden del enunciado
+round(cor(d), 2)</pre><pre class="rout-o" aria-label="Salida de R">              CarnesRojas CarnesBlancas Pescado Huevos Leche Almidon
+CarnesRojas          1.00          0.15    0.06   0.59  0.50    0.14
+CarnesBlancas        0.15          1.00   -0.23   0.62  0.28    0.31
+Pescado              0.06         -0.23    1.00   0.07  0.14    0.40
+Huevos               0.59          0.62    0.07   1.00  0.58    0.45
+Leche                0.50          0.28    0.14   0.58  1.00    0.22
+Almidon              0.14          0.31    0.40   0.45  0.22    1.00
+Fr.Ver              -0.07         -0.06    0.27  -0.05 -0.41    0.08
+Cereales            -0.50         -0.41   -0.52  -0.71 -0.59   -0.53
+FrutosSecos         -0.35         -0.63   -0.15  -0.56 -0.62   -0.47
+              Fr.Ver Cereales FrutosSecos
+CarnesRojas    -0.07    -0.50       -0.35
+CarnesBlancas  -0.06    -0.41       -0.63
+Pescado         0.27    -0.52       -0.15
+Huevos         -0.05    -0.71       -0.56
+Leche          -0.41    -0.59       -0.62
+Almidon         0.08    -0.53       -0.47
+Fr.Ver          1.00     0.05        0.37
+Cereales        0.05     1.00        0.65
+FrutosSecos     0.37     0.65        1.00</pre><pre class="r">sol = prinfact(d, 2)
+round(sol$loadings, 3)
+round(sol$variances, 3)</pre><pre class="rout-o" aria-label="Salida de R">              Comp 1 Comp 2 communality uniquiness
+CarnesRojas    0.606  0.072       0.372      0.628
+CarnesBlancas  0.622  0.303       0.478      0.522
+Pescado        0.272 -0.827       0.758      0.242
+Huevos         0.854  0.045       0.731      0.269
+Leche          0.756  0.236       0.627      0.373
+Almidon        0.595 -0.451       0.558      0.442
+Fr.Ver        -0.221 -0.686       0.519      0.481
+Cereales      -0.876  0.299       0.857      0.143
+FrutosSecos   -0.841 -0.183       0.741      0.259
+           Comp 1 Comp 2
+Variance    4.006  1.635
+Proportion  0.445  0.182
+Cumulative  0.445  0.627</pre><pre class="r">f = princomp(d, cor = TRUE)
+round(f$loadings[, 1:2], 3)          # pesos: ecuación de cada componente</pre><pre class="rout-o" aria-label="Salida de R">              Comp.1 Comp.2
+CarnesRojas    0.303  0.056
+CarnesBlancas  0.311  0.237
+Pescado        0.136 -0.647
+Huevos         0.427  0.035
+Leche          0.378  0.185
+Almidon        0.297 -0.353
+Fr.Ver        -0.110 -0.536
+Cereales      -0.438  0.233
+FrutosSecos   -0.420 -0.143</pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>¿Qué grupos de alimentos se ven en la matriz de correlaciones?</p><details class="ans"><summary>Ver respuesta</summary><p>Carnes, pescado, huevos, leche y almidón van juntos (correlaciones positivas entre ellos); cereales, frutos secos y frutas y verduras forman otro grupo; y entre los dos grupos las correlaciones son negativas (cereales–huevos −0,71).</p></details></li><li><p>Escribe la primera componente con los pesos de princomp.</p><details class="ans"><summary>Ver respuesta</summary><p>Y₁ = 0,303·C.Rojas + 0,311·C.Blancas + 0,136·Pescado + 0,427·Huevos + 0,378·Leche + 0,297·Almidón − 0,110·Fr.Ver − 0,438·Cereales − 0,420·F.Secos (variables estandarizadas).</p></details></li><li><p>¿Cuánta variabilidad explican dos componentes? ¿Qué variable está mejor y peor explicada?</p><details class="ans"><summary>Ver respuesta</summary><p>44,5 % + 18,2 % = 62,7 %. Mejor explicada: Cereales (comunalidad 0,857). Peor: Carnes Rojas (0,372).</p></details></li><li><p>¿Con qué variable está más y menos correlacionada cada componente?</p><details class="ans"><summary>Ver respuesta</summary><p>Componente 1: más con Cereales (−0,876), menos con Fr.Ver (−0,221). Componente 2: más con Pescado (−0,827), menos con Huevos (0,045).</p></details></li><li><p>¿Qué indica que un país esté a la derecha del biplot?</p><details class="ans"><summary>Ver respuesta</summary><p>Que consume más proteína de carnes, huevos, leche y almidón y menos de cereales y frutos secos (dieta «rica»). A la izquierda, al revés.</p></details></li></ol></article>
+        <article class="ex rex" id="ex-tarea1b_demo"><h3>Tarea 1 (parte B): demografía de las provincias</h3><p class="meta">Datos: demograficos.txt · 52 provincias, INE 2021 · solución oficial · <span class="rtag">Salida de R real</span></p><p>Componentes principales de 7 variables demográficas: nacimientos, hijos por mujer, edad de la madre al primer hijo, defunciones y esperanza de vida (total, mujeres y hombres).</p><div class="rbox"><div class="rbox-h"><span>Código y salida de R</span><small>Así te la dan en el examen</small></div><pre class="r">source("prinfact.R")
+d0 = read.table("demograficos.txt", header = TRUE)
+d = d0[, c(7, 9, 8, 10:13)]; rownames(d) = d0$provincia
+round(prinfact(d, 6)$variances, 3)</pre><pre class="rout-o" aria-label="Salida de R">           Comp 1 Comp 2 Comp 3 Comp 4 Comp 5 Comp 6
+Variance    4.776  1.346  0.543  0.270  0.040  0.023
+Proportion  0.682  0.192  0.078  0.039  0.006  0.003
+Cumulative  0.682  0.875  0.952  0.991  0.997  1.000</pre><pre class="r">sol = prinfact(d, 2)
+round(sol$loadings, 3)</pre><pre class="rout-o" aria-label="Salida de R">              Comp 1 Comp 2 communality uniquiness
+nacimientos    0.850  0.497       0.969      0.031
+hijos          0.686  0.564       0.789      0.211
+nacim_madre   -0.871  0.086       0.766      0.234
+defunciones   -0.620 -0.545       0.681      0.319
+esperanza     -0.909  0.406       0.990      0.010
+esperanza_muj -0.918  0.352       0.967      0.033
+esperanza_hom -0.879  0.433       0.959      0.041</pre><pre class="r">s = princomp(d, cor = TRUE)$scores[, 1:2]
+dd = as.matrix(dist(s))["Palencia", ]
+round(sort(dd)[2:4], 3)                 # provincias más parecidas a Palencia</pre><pre class="rout-o" aria-label="Salida de R">              Asturias Santa_Cruz_de_Tenerife                   Lugo 
+                 0.494                  1.168                  1.280 </pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>¿Qué porcentaje de varianza se explica con 2, 3 y 4 componentes?</p><details class="ans"><summary>Ver respuesta</summary><p>87,5 %, 95,2 % y 99,1 %.</p></details></li><li><p>Con dos componentes, ¿qué variable está mejor y peor explicada?</p><details class="ans"><summary>Ver respuesta</summary><p>Mejor: esperanza de vida (comunalidad 0,990). Peor: defunciones (0,681).</p></details></li><li><p>Interpreta la componente 1.</p><details class="ans"><summary>Ver respuesta</summary><p>Positiva en nacimientos (0,85) e hijos (0,69); negativa en esperanza de vida (−0,91), edad de la madre (−0,87) y defunciones (−0,62). A la derecha, provincias con más natalidad; a la izquierda, provincias más envejecidas y longevas.</p></details></li><li><p>Según los scores, ¿qué provincia se parece más a Palencia?</p><details class="ans"><summary>Ver respuesta</summary><p>Asturias: es la más cercana en las dos componentes (distancia 0,49). Después vienen Santa Cruz de Tenerife y Lugo.</p></details></li></ol></article>
         <p><a href="simulacros.html#cp">Test de componentes principales de clase (10 preguntas) →</a></p>
       </section>
 
@@ -829,15 +975,36 @@ Real     Mujer Hombre Sum
             <ul><li>3 particiones y 4 hojas: LDH &lt; 342, después hs_CRP &lt; 41 y Lymphocyte ≥ 14. Con LDH ≥ 342 muere el 97 %.</li><li>Root node error 0,453. Con la primera partición se cometen 13 errores de 351 (rel error 0,082, CP 0,918).</li><li>Random forest: error OOB 3,13 %.</li></ul></details>
           <p class="muted">Los archivos train_covid.txt y test_covid.txt no venían en el material; el enunciado y los resultados están en el tema 6 de tus apuntes.</p>
         </article>
-        <article class="ex">
-          <h3>Tarea 2: demanda eléctrica (árboles, random forest y clúster)</h3>
-          <p class="meta">Datos: demanda diaria y horaria de 2023 (no incluidos en el material)</p>
-          <ul>
-            <li>Regresión con tem (R² 0,002) y con tem + tem² (0,38); el árbol da 0,444 en ambos casos.</li>
-            <li>Test desde el 01/02/2023: lineal R² 0,93; árbol 0,85; árbol podado (cp = 0,016) 0,82; random forest 0,96. Variables más importantes: ret7, ret1, sab y dom.</li>
-            <li>k-means con 2 grupos (<code>set.seed(123)</code>, <code>nstart = 25</code>) sobre el perfil de 24 horas: laborables frente a sábados y domingos (más festivos).</li>
-          </ul>
-        </article>
+        <article class="ex rex" id="ex-tarea2_dem"><h3>Tarea 2: demanda eléctrica con árboles y random forest</h3><p class="meta">Datos: archivo_demanda_completo.txt · solución oficial · <span class="rtag">Salida de R real</span></p><p>Demanda eléctrica diaria (log GWh) con la temperatura (tem, tem²), la demanda de días anteriores (ret1, ret2, ret7), sábado, domingo, lunes y festivos. Train: toda la muestra; test: desde el 01/02/2023.</p><div class="rbox"><div class="rbox-h"><span>Código y salida de R</span><small>Así te la dan en el examen</small></div><pre class="r">library(rpart); library(randomForest)
+dat = read.table("archivo_demanda_completo.txt", header = TRUE, sep = ";")
+R2 = function(m) { y = dat$demdia; 1 - sum((y - predict(m))^2) / sum((y - mean(y))^2) }
+round(c(lm_tem = R2(lm(demdia ~ tem, data = dat)),
+        lm_tem2 = R2(lm(demdia ~ tem + tem2, data = dat)),
+        arbol_tem = R2(rpart(demdia ~ tem, data = dat)),
+        arbol_tem2 = R2(rpart(demdia ~ tem + tem2, data = dat))), 4)</pre><pre class="rout-o" aria-label="Salida de R">    lm_tem    lm_tem2  arbol_tem arbol_tem2 
+    0.0021     0.3801     0.4442     0.4442 </pre><pre class="r">train = dat; test = dat[dat$fecha &gt;= 20230201, ]
+ev = function(m) { y = test$demdia; p = predict(m, test)
+  c(VNE = sum((y - p)^2), R2 = 1 - sum((y - p)^2) / sum((y - mean(y))^2),
+    MAPE = 100 * mean(abs((y - p) / y))) }
+m1 = lm(demdia ~ . - fecha, data = train)
+t1 = rpart(demdia ~ . - fecha, data = train)
+t2 = prune(t1, cp = 0.016)
+set.seed(1122)
+rf1 = randomForest(demdia ~ . - fecha, data = train, importance = TRUE)
+round(rbind(lineal = ev(m1), arbol = ev(t1), podado = ev(t2), rf = ev(rf1)), 4)</pre><pre class="rout-o" aria-label="Salida de R">          VNE     R2   MAPE
+lineal 0.1311 0.9343 0.2444
+arbol  0.3068 0.8464 0.5291
+podado 0.3592 0.8201 0.5620
+rf     0.0653 0.9673 0.1933</pre><pre class="r">imp = importance(rf1)
+round(imp[order(-imp[, 1]), ][1:6, ], 2)</pre><pre class="rout-o" aria-label="Salida de R">     %IncMSE IncNodePurity
+ret7   36.13          1.83
+ret1   35.43          1.38
+sab    33.66          0.20
+dom    25.53          0.45
+ret2   24.85          0.42
+tem    20.02          0.30</pre><pre class="r">sapply(list(lineal = m1, arbol = t1, podado = t2, rf = rf1),
+       function(m) test$fecha[which.max(abs(test$demdia - predict(m, test)))])</pre><pre class="rout-o" aria-label="Salida de R">  lineal    arbol   podado       rf 
+20230501 20230407 20230407 20230407 </pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>¿Hace falta incluir tem² en la regresión lineal? ¿Y en el árbol?</p><details class="ans"><summary>Ver respuesta</summary><p>En la lineal sí: con solo tem R² = 0,2 %, con tem + tem² 38 %, porque la relación es en U (más demanda con frío y con calor). En el árbol no: da 44,4 % con o sin tem², porque un árbol ya recoge la no linealidad por sí solo.</p></details></li><li><p>Compara los cuatro modelos en el test.</p><details class="ans"><summary>Ver respuesta</summary><p>Random forest: R² 0,967 y MAPE 0,19 %. Lineal: 0,934 y 0,24 %. Árbol: 0,846 y 0,53 %. Árbol podado (cp = 0,016): 0,820 y 0,56 %. Los mejores son el random forest y la regresión lineal.</p></details></li><li><p>¿Qué variables son las más importantes en el random forest?</p><details class="ans"><summary>Ver respuesta</summary><p>ret7, ret1, sab y dom (%IncMSE 36, 35, 34 y 26): la demanda de la semana anterior y del día anterior, y si es fin de semana. Los festivos apenas cuentan.</p></details></li><li><p>¿Qué día tiene el mayor error en el test? ¿Por qué crees que pasa?</p><details class="ans"><summary>Ver respuesta</summary><p>Para el lineal, el 01/05/2023; para los árboles y el random forest, el 07/04/2023 (Viernes Santo). Son festivos y la demanda baja como en un domingo, aunque el modelo no lo espera.</p></details></li></ol></article>
       </section>
 
     </main>

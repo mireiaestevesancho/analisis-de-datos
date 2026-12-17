@@ -37,6 +37,15 @@
     head.querySelector('.bar i').style.width = (100 * done / n) + '%';
   }
 
+  // Código y salida de R de la pregunta (como en el examen)
+  function salida(qid, q) {
+    const o = (typeof SIM_OUT !== 'undefined') ? SIM_OUT[qid] : null;
+    if (!o) return `<details class="qcode"><summary>Código R</summary><pre>${esc(q.code)}</pre></details>`;
+    const nota = o.ldaplus ? '<p class="rnote">ldaPlus no está disponible aquí: su salida está calculada con R base (MASS) y da los mismos números. El signo de cada función discriminante es arbitrario.</p>'
+      : o.sin_datos ? '<p class="rnote">Faltan los datos de este ejercicio: se muestran los resultados de la tarea.</p>' : '';
+    return `<div class="rbox"><div class="rbox-h"><span>Código y salida de R</span></div><pre class="r">${esc(q.code)}</pre><pre class="rout-o">${esc(o.out)}</pre></div>${nota}`;
+  }
+
   function render(id) {
     const sim = SIMS.find(s => s.id === id) || SIMS[0];
     const ids = pick(sim);
@@ -51,6 +60,7 @@
       return `<article class="q" id="q${i}">
         <div class="qh"><span>Pregunta ${i + 1} · ${temaName[q.t]}</span><span>${sim.list ? '' : (SRC[qid] || []).join(' · ')}</span></div>
         <div class="qt">${q.q}</div>
+        ${salida(qid, q)}
         <div class="quiz-options">${q.opts.map((o, j) => `<button type="button" class="option" data-q="${i}" data-o="${j}">${letters[j]}) ${o}</button>`).join('')}</div>
         <div class="feedback" aria-live="polite"></div>
         ${other.length && sim.list ? `<p class="src">También en: ${other.join(' · ')}</p>` : ''}
@@ -74,8 +84,7 @@
       else if (+x.dataset.o === o) x.classList.add('incorrect');
     }
     art.querySelector('.feedback').innerHTML = `<p><b>${o === q.ok ? 'Correcto.' : 'No. La respuesta es ' + letters[q.ok] + ') ' + q.opts[q.ok] + '.'}</b></p>
-      <div class="why">${q.why}</div>
-      <details><summary>Código R</summary><pre>${esc(q.code)}</pre></details>`;
+      <div class="why">${q.why}</div>`;
     if (window.renderMathInElement) renderMathInElement(art, {delimiters: [{left: '\\(', right: '\\)', display: false}], throwOnError: false});
   }
 

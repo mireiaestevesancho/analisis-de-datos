@@ -253,3 +253,10 @@ details.ans{margin:0;border-left:3px solid var(--accent);background:#f6fbf9;bord
 details.ans summary{font-weight:650;color:#176854;font-size:.9rem}
 details.ans p{margin:.4rem 0 .2rem}
 @media(max-width:600px){pre.rout-o{font-size:.7rem;padding:8px 10px 12px}}
+.q .rbox{margin:10px 0 12px}
+.rnote{font-size:.8rem;color:var(--muted);margin:-4px 0 10px}
+/* salida de R debajo de cada línea de código de los temas */
+.ln-out{grid-column:1/-1;margin:0;border-radius:0;background:#fff;color:#1d2b3a;white-space:pre;overflow-x:auto;font-size:.78rem;line-height:1.35;padding:8px 12px 10px;border-top:1px dashed var(--line)}
+.ln-out::before{content:'Salida';display:block;font:700 .64rem/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#7a8a9b;margin-bottom:5px}
+.lines-ctx{max-width:none!important;width:auto;box-sizing:border-box;margin:0;padding:6px 12px;font-size:.8rem;color:#176854;background:#f2faf7;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.ln-out{font-size:.68rem}}

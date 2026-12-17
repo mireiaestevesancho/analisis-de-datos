@@ -99,20 +99,22 @@ engine     0.87   1.00  0.90   0.93 -0.55
 horse      0.85   0.90  1.00   0.86 -0.70
 weight     0.89   0.93  0.86   1.00 -0.43
 accel     -0.48  -0.55 -0.70  -0.43  1.00</pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>¿Qué tipo de variable es cada una según <code>str</code>?</p><details class="ans"><summary>Ver respuesta</summary><p>mpg, engine, horse, weight, accel y consumo son numéricas continuas; cylinders es numérica discreta; origin es cualitativa (factor de 3 niveles).</p></details></li><li><p>¿Qué origen gasta más de media? ¿Cuánto más que el que menos?</p><details class="ans"><summary>Ver respuesta</summary><p>USA: 12,85 L/100 km frente a 8,06 de Japón, casi 4,8 litros más.</p></details></li><li><p>A la vista de la tabla, ¿por qué crees que los coches de USA gastan más?</p><details class="ans"><summary>Ver respuesta</summary><p>Porque 102 de los 244 coches de USA tienen 8 cilindros y en Europa y Japón no hay ninguno. El origen y el tamaño del motor van juntos.</p></details></li><li><p>¿Con qué variable está más correlacionado el consumo? ¿Y con signo negativo?</p><details class="ans"><summary>Ver respuesta</summary><p>Con el peso (0,89), seguido de cilindrada (0,87) y potencia (0,85). Negativa solo con accel (−0,48): los coches que tardan más en acelerar suelen ser los pequeños, que gastan menos.</p></details></li></ol><details class="sol" data-src="codigo/cars_descriptiva.R"><summary>Script completo de la práctica</summary><pre class="r">Cargando…</pre></details></article>
-        <article class="ex">
-          <h3>Práctica 8/9: descriptiva de cuerpo.txt</h3>
-          <p class="meta">Datos: cuerpo.txt · 13 preguntas</p>
-          <p>Cargar el archivo, describir peso y altura (media, mediana, desviación típica, histogramas, boxplot por sexo), comparar las medias de todas las variables entre sexos, matrices de correlaciones conjunta y por sexo, y explicar por qué una única correlación para toda la muestra puede engañar.</p>
-          <details><summary>Resultados para comprobar</summary>
-            <ul>
-              <li>507 individuos y 25 variables: 247 hombres y 260 mujeres.</li>
-              <li>Peso: media 69,15 kg, mediana 68,20, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> = 13,35. Altura: media 171,14 cm, mediana 170,30, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> = 9,41.</li>
-              <li>Los hombres pesan 17,54 kg más (+28,95 %), miden 12,87 cm más (+7,81 %) y son 2,90 años mayores.</li>
-              <li>Mayores diferencias relativas: peso, C_biceps, C_cintura, C_brazo, AP_pecho. Única variable mayor en mujeres: C_muslo (−1,2 %).</li>
-              <li>Pares cuya correlación más cambia entre sexos: A_rodilla–C_cintura y A_rodilla–C_abdomen (0,60 en mujeres frente a 0,24 en hombres); conjunta 0,53.</li>
-            </ul></details>
-          <details class="sol" data-src="codigo/solucion_practica_descriptiva_cuerpo.R"><summary>Solución completa en R</summary><pre class="r">Cargando…</pre></details>
-        </article>
+        <article class="ex rex" id="ex-practica89"><h3>Práctica 8/9: diferencias entre sexos</h3><p class="meta">Datos: cuerpo.txt · <span class="rtag">Salida de R real</span></p><p>Se comparan las medias de las 24 variables entre hombres y mujeres (diferencia relativa en %) y se busca el par de variables cuya correlación cambia más de un sexo a otro.</p><div class="rbox"><div class="rbox-h"><span>Código y salida de R</span><small>Así te la dan en el examen</small></div><pre class="r">dat = read.table("cuerpo.txt", header = TRUE)
+dat$sexo = factor(dat$sexo, labels = c("Mujer", "Hombre"))
+m = sapply(dat[, 1:24], function(v) tapply(v, dat$sexo, mean))
+dif = round(100 * (m["Hombre", ] - m["Mujer", ]) / m["Mujer", ], 1)
+sort(dif, decreasing = TRUE)[1:5]      # mayores diferencias relativas (%)
+sort(dif)[1:3]                         # las menores</pre><pre class="rout-o" aria-label="Salida de R">     peso  C_biceps C_cintura   C_brazo  AP_pecho 
+     29.0      22.4      21.1      18.9      17.4 
+ C_muslo A_pelvis C_cadera 
+    -1.2      1.8      2.2 </pre><pre class="r">hom = dat$sexo == "Hombre"
+cm = cor(dat[!hom, 1:24]); ch = cor(dat[hom, 1:24]); ct = cor(dat[, 1:24])
+d = abs(cm - ch); d[upper.tri(d, diag = TRUE)] = 0
+k = which(d == max(d), arr.ind = TRUE); v = rownames(d)[k[1, ]]
+v
+round(c(mujeres = cm[v[1], v[2]], hombres = ch[v[1], v[2]], todos = ct[v[1], v[2]]), 2)</pre><pre class="rout-o" aria-label="Salida de R">[1] "C_abdomen" "A_rodilla"
+mujeres hombres   todos 
+   0.59    0.23    0.47 </pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>¿En qué variable es mayor la diferencia relativa entre hombres y mujeres?</p><details class="ans"><summary>Ver respuesta</summary><p>En el peso: los hombres pesan un 29,0 % más de media. Después vienen C_biceps (22,4 %) y C_cintura (21,1 %).</p></details></li><li><p>¿Hay alguna medida mayor en las mujeres?</p><details class="ans"><summary>Ver respuesta</summary><p>Sí, solo C_muslo: −1,2 %, es decir, las mujeres tienen el muslo un 1,2 % más grueso de media.</p></details></li><li><p>¿Qué par de variables cambia más su correlación entre sexos?</p><details class="ans"><summary>Ver respuesta</summary><p>C_abdomen y A_rodilla: 0,59 en mujeres y 0,23 en hombres.</p></details></li><li><p>Con todos juntos esa correlación es 0,47. ¿Qué valor resumiría mejor la relación?</p><details class="ans"><summary>Ver respuesta</summary><p>Ninguno de los dos por separado: la relación es distinta en cada sexo. Una sola correlación para toda la muestra (0,47) mezcla dos situaciones diferentes y no describe bien a ninguna.</p></details></li></ol><details class="sol" data-src="codigo/solucion_practica_descriptiva_cuerpo.R"><summary>Solución completa de las 13 preguntas</summary><pre class="r">Cargando…</pre></details></article>
       </section>
 
       <section id="t2" class="lesson-card">
@@ -186,12 +188,45 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 Residual standard error: 2.198 on 492 degrees of freedom
 Multiple R-squared:  0.9736,	Adjusted R-squared:  0.9729 
 F-statistic:  1297 on 14 and 492 DF,  p-value: &lt; 2.2e-16</pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>Modelo 1: interpreta el coeficiente de la altura y el de sexoHombre.</p><details class="ans"><summary>Ver respuesta</summary><p>Por cada cm más de altura, el peso aumenta en media 0,713 kg, a igualdad de sexo. A igual altura, un hombre pesa en media 8,37 kg más que una mujer.</p></details></li><li><p>¿Tiene sentido la ordenada en el origen (−56,95)?</p><details class="ans"><summary>Ver respuesta</summary><p>No: sería el peso de una mujer de 0 cm, muy fuera del rango de los datos (147–198 cm). Solo sirve para colocar la recta.</p></details></li><li><p>¿Qué modelo es mejor, el 1 o el 2? Usa dos medidas de la salida.</p><details class="ans"><summary>Ver respuesta</summary><p>El 2: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> = 80,7 % frente a 56,7 %, y error típico residual 5,87 kg frente a 8,80 kg.</p></details></li><li><p>En el modelo 2, ¿por qué el coeficiente del sexo (18,83) es mucho mayor que en el 1?</p><details class="ans"><summary>Ver respuesta</summary><p>Porque a igual perímetro de muslo los hombres pesan mucho más: las mujeres tienen más muslo para el mismo peso. A igual altura la diferencia es menor (8,37).</p></details></li><li><p>Modelo 3: ¿qué variables no son significativas al 5 %?</p><details class="ans"><summary>Ver respuesta</summary><p>C_abdomen (p = 0,61), C_biceps (0,38), C_tobillo (0,99), C_muneca (0,58) y sexoHombre (0,0597, solo al 10 %).</p></details></li><li><p>Modelo 3: ¿qué le pasa al sexo? Explícalo.</p><details class="ans"><summary>Ver respuesta</summary><p>Cambia de signo (−0,99) y deja de ser significativo. A igualdad de todas las medidas musculares y la altura, no hay diferencia de peso entre sexos: la diferencia de los modelos 1 y 2 se debía al tamaño.</p></details></li><li><p>Modelo 3: ¿cuánto se equivoca, típicamente, al predecir el peso?</p><details class="ans"><summary>Ver respuesta</summary><p>El error típico residual es 2,20 kg (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> = 97,4 %).</p></details></li></ol></article>
-        <article class="ex">
-          <h3>Peso y medidas corporales: diagnosis y transformaciones</h3>
-          <p class="meta">Datos: cuerpo.txt · ejemplo completo de clase</p>
-          <p>Partiendo del modelo lineal con todas las variables, la diagnosis señala falta de linealidad y comportamiento distinto en hombres y mujeres. Se prueban interacciones con el sexo, un modelo log-log, Box-Cox y la raíz cúbica del peso (el peso es proporcional a un volumen), se comparan los modelos con validación cruzada dejando uno fuera, se estudia una observación atípica y se interpretan los coeficientes del modelo final en kg.</p>
-          <details class="sol" data-src="codigo/regresion_peso_medidas_corporales.R"><summary>Código completo</summary><pre class="r">Cargando…</pre></details>
-        </article>
+        <article class="ex rex" id="ex-peso_diag"><h3>Peso: interacciones, transformaciones y atípicos</h3><p class="meta">Datos: cuerpo.txt · ejemplo completo de clase · <span class="rtag">Salida de R real</span></p><p>Se parte del modelo lineal con todas las variables, se prueban interacciones con el sexo, Box-Cox, log, log-log y raíz cúbica, se comparan por validación cruzada y se estudia el residuo más extremo.</p><div class="rbox"><div class="rbox-h"><span>Código y salida de R</span><small>Así te la dan en el examen</small></div><pre class="r">library(MASS)
+dat = read.table("cuerpo.txt", header = TRUE)
+dat$sexo = factor(dat$sexo, labels = c("Mujer", "Hombre"))
+m1 = lm(peso ~ ., data = dat)
+m3 = lm(peso ~ . * sexo, data = dat)
+anova(m1, m3)</pre><pre class="rout-o" aria-label="Salida de R">Analysis of Variance Table
+
+Model 1: peso ~ A_hombros + A_pelvis + A_cade + AP_pecho + AD_pecho + 
+    A_codo + A_muneca + A_rodilla + A_tobillo + C_hombros + C_pecho + 
+    C_cintura + C_abdomen + C_cadera + C_muslo + C_biceps + C_brazo + 
+    C_rodilla + C_gemelo + C_tobillo + C_muneca + edad + altura + 
+    sexo
+Model 2: peso ~ (A_hombros + A_pelvis + A_cade + AP_pecho + AD_pecho + 
+    A_codo + A_muneca + A_rodilla + A_tobillo + C_hombros + C_pecho + 
+    C_cintura + C_abdomen + C_cadera + C_muslo + C_biceps + C_brazo + 
+    C_rodilla + C_gemelo + C_tobillo + C_muneca + edad + altura + 
+    sexo) * sexo
+  Res.Df    RSS Df Sum of Sq      F    Pr(&gt;F)    
+1    482 2120.8                                  
+2    459 1886.6 23    234.15 2.4768 0.0002006 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1</pre><pre class="r">m4 = step(m3, trace = 0)
+bc = boxcox(m4, lambda = seq(-1, 1.5, 0.05), plotit = FALSE)
+bc$x[which.max(bc$y)]          # lambda de Box-Cox</pre><pre class="rout-o" aria-label="Salida de R">[1] 0.3</pre><pre class="r">datl = dat; num = sapply(dat, is.numeric); datl[num] = log(dat[num])
+m5 = step(lm(peso ~ . * sexo, data = datl), trace = 0)
+m6 = step(lm(peso^(1/3) ~ . * sexo, data = dat), trace = 0)
+m7 = step(lm(log(peso) ~ . * sexo, data = dat), trace = 0)
+loo_kg = function(m, inv) {          # error de validación cruzada (dejando uno fuera), en kg
+  h = hatvalues(m); e = residuals(m)
+  sqrt(mean((dat$peso - inv(fitted(m) + e - e / (1 - h)))^2))
+}
+round(c(lineal = loo_kg(m4, identity), raiz3 = loo_kg(m6, function(z) z^3),
+        logy = loo_kg(m7, exp), loglog = loo_kg(m5, exp)), 3)</pre><pre class="rout-o" aria-label="Salida de R">lineal  raiz3   logy loglog 
+ 2.075  1.941  1.996  1.970 </pre><pre class="r">m6b = update(m6, . ~ . - C_pecho:sexo - C_tobillo:sexo - C_tobillo)
+r = rstudent(m6b); i = which.min(r)
+r[i]
+min(1, nrow(dat) * 2 * pt(-abs(r[i]), df.residual(m6b) - 1))   # p-valor con Bonferroni</pre><pre class="rout-o" aria-label="Salida de R">      442 
+-3.777691 
+[1] 0.09020458</pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>¿Mejora el modelo al añadir las interacciones con el sexo? Usa la tabla anova.</p><details class="ans"><summary>Ver respuesta</summary><p>Sí: F = 2,48 con 23 y 459 grados de libertad, p = 0,0002. Las pendientes no son iguales para hombres y mujeres.</p></details></li><li><p>¿Qué transformación sugiere Box-Cox (λ = 0,3)?</p><details class="ans"><summary>Ver respuesta</summary><p>Una potencia cercana a 1/3: la raíz cúbica del peso. Tiene sentido físico, porque el peso es proporcional a un volumen (longitud³).</p></details></li><li><p>¿Qué modelo predice mejor el peso, según la validación cruzada?</p><details class="ans"><summary>Ver respuesta</summary><p>La raíz cúbica: error de 1,94 kg, frente a 2,08 kg del lineal, 2,00 del log(peso) y 1,97 del log-log.</p></details></li><li><p>El residuo estudentizado más extremo es −3,78 (observación 442). ¿Es un atípico?</p><details class="ans"><summary>Ver respuesta</summary><p>No de forma significativa: el p-valor con la corrección de Bonferroni es 0,09 &gt; 0,05. Con 507 datos es normal que alguno llegue a −3,8.</p></details></li></ol><details class="sol" data-src="codigo/regresion_peso_medidas_corporales.R"><summary>Código completo de clase</summary><pre class="r">Cargando…</pre></details></article>
         <article class="ex rex" id="ex-fev_reg"><h3>Capacidad pulmonar (fev)</h3><p class="meta">Datos: fev.txt · 654 jóvenes de 3 a 19 años · <span class="rtag">Salida de R real</span></p><p>fev es el volumen espirado en un segundo (litros), ht la altura en pulgadas, sex 0 = M, 1 = H y smoke si fuma.</p><div class="rbox"><div class="rbox-h"><span>Código y salida de R</span><small>Así te la dan en el examen</small></div><pre class="r">f = read.table("fev.txt", header = TRUE)
 f$sex = factor(f$sex, labels = c("M", "H"))
 f$smoke = factor(f$smoke, labels = c("No", "Si"))
@@ -240,16 +275,56 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 Residual standard error: 0.1455 on 649 degrees of freedom
 Multiple R-squared:  0.8106,	Adjusted R-squared:  0.8095 
 F-statistic: 694.6 on 4 and 649 DF,  p-value: &lt; 2.2e-16</pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>Los fumadores tienen más fev medio que los no fumadores (3,28 frente a 2,57). ¿Significa que fumar mejora la capacidad pulmonar?</p><details class="ans"><summary>Ver respuesta</summary><p>No. Los fumadores son mayores (13,5 frente a 9,5 años) y más altos (66,0 frente a 60,6). La comparación está confundida por la edad y la altura.</p></details></li><li><p>Modelo log(fev) ~ ht: interpreta la pendiente.</p><details class="ans"><summary>Ver respuesta</summary><p>Cada pulgada más de altura multiplica fev por <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">0</span><span class="mpunct mtight">,</span><span class="mord mtight">0521</span></span></span></span></span></span></span></span></span></span></span></span> ≈ 1,053: aumenta un 5,3 % aproximadamente.</p></details></li><li><p>¿Qué porcentaje de la variabilidad de log(fev) explica la altura sola?</p><details class="ans"><summary>Ver respuesta</summary><p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> = 79,56 %.</p></details></li><li><p>Modelo completo: ¿cuál es ahora el efecto de fumar? ¿Es significativo?</p><details class="ans"><summary>Ver respuesta</summary><p>Coeficiente −0,046: a igual edad, altura y sexo, fumar reduce fev un 4,5 % aproximadamente (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">0</span><span class="mpunct mtight">,</span><span class="mord mtight">046</span></span></span></span></span></span></span></span></span></span></span></span> ≈ 0,955). Es significativo al 5 % (p = 0,028).</p></details></li><li><p>¿Cuántos grados de libertad tiene el residuo del modelo completo y por qué?</p><details class="ans"><summary>Ver respuesta</summary><p>649 = 654 datos − 5 parámetros (ordenada + 4 coeficientes).</p></details></li></ol></article>
-        <article class="ex">
-          <h3>Otros enunciados de regresión (17 de septiembre)</h3>
-          <p class="meta">Datos: cars.txt, fev.txt, brains.txt, diamantes.txt</p>
-          <ul>
-            <li><b>cars.txt:</b> relacionar mpg (o el consumo 235,2/mpg) con peso, cilindrada, potencia y cilindros; comparar por origen. Conviene pasar origin a factor y revisar atípicos antes de modelar.</li>
-            <li><b>fev.txt:</b> modelo lineal con todas las variables, comprobar linealidad y homocedasticidad, repetir con log(fev).</li>
-            <li><b>diamantes.txt:</b> precio en función de los quilates; si no es lineal y homocedástico, usar log(price) y después también log(carat), interpretando los coeficientes en cada caso.</li>
-          </ul>
-          <p class="muted">El archivo diamantes.txt no venía en el material que me pasaste; brains.txt sí está en Datos.</p>
-        </article>
+        <article class="ex rex" id="ex-cars_reg"><h3>Regresión del consumo de los coches</h3><p class="meta">Datos: cars.txt · ejercicios del 17 de septiembre · <span class="rtag">Salida de R real</span></p><p>Consumo (L/100 km = 235,2/mpg) en función del peso, la potencia y el origen.</p><div class="rbox"><div class="rbox-h"><span>Código y salida de R</span><small>Así te la dan en el examen</small></div><pre class="r">cars = read.table("cars.txt", header = TRUE)
+cars$origin = factor(cars$origin, labels = c("USA", "Europa", "Japon"))
+cars$consumo = 235.2 / cars$mpg
+m = lm(consumo ~ weight + horse + origin, data = cars)
+summary(m)</pre><pre class="rout-o" aria-label="Salida de R">Call:
+lm(formula = consumo ~ weight + horse + origin, data = cars)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-4.5607 -1.0917  0.0116  0.9887  5.5718 
+
+Coefficients:
+              Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)   0.201229   0.437059   0.460   0.6455    
+weight        0.002474   0.000216  11.454  &lt; 2e-16 ***
+horse         0.036363   0.004353   8.353 1.21e-15 ***
+originEuropa -0.161777   0.253509  -0.638   0.5238    
+originJapon  -0.536176   0.258062  -2.078   0.0384 *  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 1.645 on 386 degrees of freedom
+Multiple R-squared:  0.8188,	Adjusted R-squared:  0.8169 
+F-statistic: 435.9 on 4 and 386 DF,  p-value: &lt; 2.2e-16</pre><pre class="r">predict(m, data.frame(weight = 3000, horse = 100, origin = "Europa"),
+        interval = "prediction")</pre><pre class="rout-o" aria-label="Salida de R">       fit      lwr      upr
+1 11.09672 7.834712 14.35872</pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>Interpreta el coeficiente de weight.</p><details class="ans"><summary>Ver respuesta</summary><p>Cada libra más de peso aumenta el consumo en 0,0025 L/100 km, a igualdad de potencia y origen. Por cada 1000 libras más, unos 2,5 litros más.</p></details></li><li><p>¿Hay diferencias de consumo por origen a igualdad de peso y potencia (α = 0,05)?</p><details class="ans"><summary>Ver respuesta</summary><p>Los japoneses consumen 0,54 L/100 km menos que los de USA (p = 0,038, significativo). Europa frente a USA no es significativo (p = 0,52).</p></details></li><li><p>¿Cuál es la categoría de referencia de origin y cómo lo sabes?</p><details class="ans"><summary>Ver respuesta</summary><p>USA: es el nivel que no aparece en la tabla de coeficientes. Los otros dos se comparan con él.</p></details></li><li><p>Da el intervalo de predicción al 95 % para un coche europeo de 3000 libras y 100 CV.</p><details class="ans"><summary>Ver respuesta</summary><p>11,10 L/100 km, entre 7,83 y 14,36. Es de predicción porque es para un coche concreto, no para la media de todos.</p></details></li></ol></article>
+        <article class="ex rex" id="ex-brains"><h3>Peso del cerebro y del cuerpo</h3><p class="meta">Datos: brains.txt · 62 mamíferos · <span class="rtag">Salida de R real</span></p><p>Relación entre el peso del cerebro (g) y el del cuerpo (kg), en escala original y en log-log.</p><div class="rbox"><div class="rbox-h"><span>Código y salida de R</span><small>Así te la dan en el examen</small></div><pre class="r">b = read.table("brains.txt", header = TRUE)
+m1 = lm(BrainWt ~ BodyWt, data = b)
+summary(m1)$r.squared
+m2 = lm(log(BrainWt) ~ log(BodyWt), data = b)
+summary(m2)</pre><pre class="rout-o" aria-label="Salida de R">[1] 0.8726435
+
+Call:
+lm(formula = log(BrainWt) ~ log(BodyWt), data = b)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-1.71550 -0.49228 -0.06162  0.43598  1.94833 
+
+Coefficients:
+            Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)  2.13479    0.09604   22.23   &lt;2e-16 ***
+log(BodyWt)  0.75169    0.02846   26.41   &lt;2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.6943 on 60 degrees of freedom
+Multiple R-squared:  0.9208,	Adjusted R-squared:  0.9195 
+F-statistic: 697.4 on 1 and 60 DF,  p-value: &lt; 2.2e-16</pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>El modelo en escala original tiene R² = 0,87. ¿Por qué no basta con eso para elegirlo?</p><details class="ans"><summary>Ver respuesta</summary><p>Porque unos pocos animales muy grandes (elefantes) dominan el ajuste: los residuos no son homocedásticos y el R² sale alto por esos puntos. En escala log los datos se reparten bien.</p></details></li><li><p>Interpreta la pendiente del modelo log-log.</p><details class="ans"><summary>Ver respuesta</summary><p>Si el peso del cuerpo aumenta un 1 %, el del cerebro aumenta un 0,75 % aproximadamente. Es una elasticidad.</p></details></li><li><p>¿Qué peso de cerebro predice para un animal de 1 kg?</p><details class="ans"><summary>Ver respuesta</summary><p>log(1) = 0, así que log(cerebro) = 2,135 y el cerebro pesa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span><span class="mpunct mtight">,</span><span class="mord mtight">135</span></span></span></span></span></span></span></span></span></span></span></span> ≈ 8,5 g.</p></details></li></ol></article>
+        <p class="muted">Del 17 de septiembre falta el ejercicio de diamantes.txt: ese archivo no venía en el material.</p>
       </section>
 
       <section id="t3" class="lesson-card">
@@ -307,23 +382,46 @@ Cumulative  0.496  0.704</pre><pre class="r">round(princomp(x, cor = TRUE)$sdev^
   4.960   2.082   0.745   0.703   0.384   0.308   0.293   0.230   0.212 
 Comp.10 
   0.083 </pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>¿Por qué se pasan los tiempos a velocidades?</p><details class="ans"><summary>Ver respuesta</summary><p>Para que todas las variables tengan el mismo sentido (más es mejor). Si no, las correlaciones entre carreras y saltos o lanzamientos saldrían negativas y la componente 1 no se leería como calidad global.</p></details></li><li><p>¿Cuánta variabilidad explican dos componentes? ¿Cuántas cogerías con la regla de Kaiser?</p><details class="ans"><summary>Ver respuesta</summary><p>49,6 % + 20,8 % = 70,4 %. Con la regla de Kaiser (valores propios mayores que 1) solo dos: 4,960 y 2,082. El tercero ya es 0,745.</p></details></li><li><p>Interpreta las dos componentes.</p><details class="ans"><summary>Ver respuesta</summary><p>Componente 1: todas positivas, es la calidad global del atleta. Componente 2: positiva en T1500 (0,78) y T400 (0,62), negativa en SHOT_P (−0,57), DISCUS (−0,60) y JAVELIN (−0,43): resistencia y velocidad frente a fuerza de brazos.</p></details></li><li><p>¿Qué prueba queda peor explicada? ¿Qué significa?</p><details class="ans"><summary>Ver respuesta</summary><p>HIGH_J (comunalidad 0,358): el salto de altura va bastante por libre y casi no se explica con estas dos componentes.</p></details></li></ol></article>
-        <article class="ex">
-          <h3>Ejercicio: componentes del cuerpo humano</h3>
-          <p class="meta">Datos: cuerpo.txt · 12 perímetros, por sexo</p>
-          <p>Matriz de correlaciones de las 12 medidas de contorno para mujeres y para hombres, PCA de cada grupo con dos componentes, variables mejor y peor explicadas, e interpretación del gráfico de scores.</p>
-          <details><summary>Resultados para comprobar</summary>
-            <ul>
-              <li>Mujeres: correlaciones entre 0,48 y 0,90; las más altas Muslo–Cadera (0,904), Biceps–Brazo (0,868), Cintura–Pecho (0,859). Dos componentes: 80,2 %. Mejor explicada C_cintura (89 %), peor C_hombros (70,2 %).</li>
-              <li>Hombres: más altas Cintura–Abdomen (0,882), Brazo–Biceps (0,865), Pecho–Hombros (0,835). Dos componentes: 72,9 %. Mejor C_brazo (87,8 %), peor C_tobillo (54,7 %).</li>
-              <li>Componente 1: tamaño. Componente 2 en mujeres: tronco (pecho, cintura, abdomen) frente a extremidades; en hombres: hombros y brazos frente a tronco y rodilla.</li>
-            </ul></details>
-<pre class="r">dat = read.table("cuerpo.txt", header = TRUE)
-dat0 = dat[dat$sexo == 0, 10:21]; dat1 = dat[dat$sexo == 1, 10:21]
-round(cor(dat0), 3); pairs(dat0)
-m0 = prinfact(dat0, 2); m0$loadings; m0$variances
-biplot(princomp(dat0, cor = TRUE))
-m1 = prinfact(dat1, 2); m1$loadings; m1$variances</pre>
-        </article>
+        <article class="ex rex" id="ex-cuerpo_pca"><h3>Componentes principales del cuerpo por sexo</h3><p class="meta">Datos: cuerpo.txt · 12 perímetros · <span class="rtag">Salida de R real</span></p><p>Componentes principales (matriz de correlaciones) de los 12 perímetros, por separado para mujeres y hombres.</p><div class="rbox"><div class="rbox-h"><span>Código y salida de R</span><small>Así te la dan en el examen</small></div><pre class="r">source("prinfact.R")
+dat = read.table("cuerpo.txt", header = TRUE)
+muj = dat[dat$sexo == 0, 10:21]; hom = dat[dat$sexo == 1, 10:21]
+m0 = prinfact(muj, 2)
+round(m0$loadings, 3)
+round(m0$variances, 3)</pre><pre class="rout-o" aria-label="Salida de R">          Comp 1 Comp 2 communality uniquiness
+C_hombros  0.834  0.079       0.702      0.298
+C_pecho    0.870  0.298       0.847      0.153
+C_cintura  0.861  0.385       0.890      0.110
+C_abdomen  0.816  0.397       0.823      0.177
+C_cadera   0.905  0.141       0.839      0.161
+C_muslo    0.865  0.036       0.750      0.250
+C_biceps   0.899  0.137       0.827      0.173
+C_brazo    0.902 -0.112       0.826      0.174
+C_rodilla  0.852 -0.279       0.804      0.196
+C_gemelo   0.817 -0.385       0.815      0.185
+C_tobillo  0.736 -0.478       0.770      0.230
+C_muneca   0.788 -0.328       0.729      0.271
+           Comp 1 Comp 2
+Variance    8.605  1.016
+Proportion  0.717  0.085
+Cumulative  0.717  0.802</pre><pre class="r">m1 = prinfact(hom, 2)
+round(m1$loadings, 3)
+round(m1$variances, 3)</pre><pre class="rout-o" aria-label="Salida de R">          Comp 1 Comp 2 communality uniquiness
+C_hombros  0.816  0.265       0.736      0.264
+C_pecho    0.847  0.166       0.744      0.256
+C_cintura  0.781 -0.411       0.778      0.222
+C_abdomen  0.772 -0.409       0.764      0.236
+C_cadera   0.875 -0.325       0.871      0.129
+C_muslo    0.812 -0.093       0.668      0.332
+C_biceps   0.798  0.475       0.862      0.138
+C_brazo    0.798  0.490       0.878      0.122
+C_rodilla  0.773 -0.263       0.666      0.334
+C_gemelo   0.767 -0.142       0.608      0.392
+C_tobillo  0.731 -0.113       0.547      0.453
+C_muneca   0.695  0.381       0.628      0.372
+           Comp 1 Comp 2
+Variance    7.488  1.262
+Proportion  0.624  0.105
+Cumulative  0.624  0.729</pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>¿Cuánta variabilidad explican dos componentes en cada sexo?</p><details class="ans"><summary>Ver respuesta</summary><p>Mujeres: 71,7 % + 8,5 % = 80,2 %. Hombres: 62,4 % + 10,5 % = 72,9 %.</p></details></li><li><p>¿Qué mide la componente 1?</p><details class="ans"><summary>Ver respuesta</summary><p>El tamaño: todas las cargas son positivas y parecidas (entre 0,70 y 0,90 en los dos sexos). Una persona con score alto es grande en todos los perímetros.</p></details></li><li><p>Interpreta la componente 2 en cada sexo.</p><details class="ans"><summary>Ver respuesta</summary><p>Positiva en cintura (0,385), abdomen (0,397) y pecho (0,298); negativa en tobillo (−0,478), gemelo (−0,385) y muñeca (−0,328): en mujeres separa tronco y extremidades. En hombres, positiva en brazo (0,490), bíceps (0,475) y muñeca (0,381) y negativa en cintura (−0,411), abdomen (−0,409) y cadera (−0,325): brazos frente a tronco.</p></details></li><li><p>¿Qué variable queda peor explicada en hombres y cuánto se pierde?</p><details class="ans"><summary>Ver respuesta</summary><p>C_tobillo: comunalidad 0,547, así que el 45,3 % de su variabilidad queda sin explicar.</p></details></li></ol></article>
         <article class="ex rex" id="ex-madrid_pca"><h3>Componentes principales: elecciones Madrid 2021</h3><p class="meta">Datos: madrid_2021.txt · 131 barrios, % sobre el censo · <span class="rtag">Salida de R real</span></p><p>Componentes principales de los porcentajes de voto a cada partido y de abstención por barrio.</p><div class="rbox"><div class="rbox-h"><span>Código y salida de R</span><small>Así te la dan en el examen</small></div><pre class="r">source("prinfact.R")
 m = read.table("madrid_2021.txt", header = TRUE)
 x = m[, c("vox", "pp", "cs", "psoe", "masmadrid", "podemos", "otros", "abstencion")]
@@ -412,26 +510,30 @@ A_codo    0.886
 A_muneca  0.833
 A_rodilla 0.624
 A_tobillo 0.790</pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>¿Cuáles son las probabilidades a priori y de dónde salen?</p><details class="ans"><summary>Ver respuesta</summary><p>Mujer 0,513 y hombre 0,487: las proporciones de la muestra (260/507 y 247/507).</p></details></li><li><p>Escribe la regla de clasificación.</p><details class="ans"><summary>Ver respuesta</summary><p>Se calcula la puntuación LD1 con los coeficientes. Si queda más cerca del centroide de los hombres (1,827) que del de las mujeres (−1,735), se clasifica como hombre. El corte está casi en el punto medio de los dos centroides, (−1,735 + 1,827)/2 ≈ 0,05.</p></details></li><li><p>¿Qué porcentaje se clasifica bien? ¿Y con validación cruzada?</p><details class="ans"><summary>Ver respuesta</summary><p>96,25 % (253 + 235 de 507). Con validación cruzada dejando uno fuera, 96,06 %: casi igual, no hay sobreajuste.</p></details></li><li><p>¿Hay diferencias significativas entre sexos? Usa la lambda de Wilks.</p><details class="ans"><summary>Ver respuesta</summary><p>Sí: Λ = 0,2391, F = 175,74 con (9, 497) grados de libertad, p &lt; 2,2·10⁻¹⁶.</p></details></li><li><p>A_cade tiene coeficiente negativo (−0,256) pero correlación positiva con LD1 (0,301). ¿Cómo se explica?</p><details class="ans"><summary>Ver respuesta</summary><p>Es un efecto supresor: a igualdad del resto de anchuras, una cadera más ancha indica mujer. Por sí sola, las caderas anchas van con cuerpos grandes, que suelen ser de hombre. Los coeficientes son efectos «a igualdad del resto».</p></details></li><li><p>¿Qué variables separan más los sexos según las correlaciones con LD1?</p><details class="ans"><summary>Ver respuesta</summary><p>A_hombros (0,888), A_codo (0,886) y A_muneca (0,833). La que menos, A_pelvis (0,133).</p></details></li></ol></article>
-        <article class="ex">
-          <h3>Tarea 2: componentes y discriminante con los 12 perímetros</h3>
-          <p class="meta">Datos: cuerpo.txt</p>
-          <p>Función discriminante y estandarizada para hombres y mujeres con los 12 perímetros; las 5 variables con más peso; gráfico de puntuaciones; matriz de confusión; validación repitiendo 100 veces una partición 75 % / 25 %.</p>
-          <details><summary>Resultados para comprobar</summary>
-            <ul>
-              <li>Más peso: C_cintura (+), C_brazo (+), C_hombros (+), C_abdomen (−) y C_muslo (−). A igualdad del resto, un muslo o un abdomen grandes indican mujer.</li>
-              <li>Centroides −2,25 (mujer) y 2,37 (hombre). Confusión: 257 de 260 mujeres y 243 de 247 hombres bien; 7 errores (1,4 %).</li>
-              <li>Validación con 100 repeticiones: error medio 1,95 %.</li>
-            </ul></details>
-<pre class="r">set.seed(7543); n = nrow(dat); errores = NULL
+        <article class="ex rex" id="ex-perim_lda"><h3>Tarea 2: discriminante con los 12 perímetros</h3><p class="meta">Datos: cuerpo.txt · <span class="rtag">Salida de R real</span></p><p>Discriminante lineal del sexo con los 12 perímetros, coeficientes estandarizados, tabla de confusión y validación repitiendo 100 veces una partición 75 % / 25 %.</p><div class="rbox"><div class="rbox-h"><span>Código y salida de R</span><small>Así te la dan en el examen</small></div><pre class="r">library(MASS)
+dat = read.table("cuerpo.txt", header = TRUE)
+dat$sexo = factor(dat$sexo, labels = c("Mujer", "Hombre"))
+X = dat[, 10:21]
+m = lda(X, grouping = dat$sexo)
+W = Reduce(`+`, lapply(split(X, dat$sexo), function(d) (nrow(d) - 1) * cov(d))) / (507 - 2)
+round(sort(m$scaling[, 1] * sqrt(diag(W))), 3)      # coeficientes estandarizados</pre><pre class="rout-o" aria-label="Salida de R">  C_muslo C_abdomen  C_cadera   C_pecho  C_gemelo C_rodilla C_tobillo 
+   -0.736    -0.734    -0.289    -0.137    -0.131     0.010     0.116 
+ C_muneca  C_biceps C_hombros   C_brazo C_cintura 
+    0.149     0.241     0.354     0.580     1.061 </pre><pre class="r">z = predict(m)$x[, 1]
+round(tapply(z, dat$sexo, mean), 2)                  # centroides
+table(Real = dat$sexo, Predicho = predict(m)$class)</pre><pre class="rout-o" aria-label="Salida de R"> Mujer Hombre 
+ -2.26   2.38 
+        Predicho
+Real     Mujer Hombre
+  Mujer    257      3
+  Hombre     4    243</pre><pre class="r">set.seed(7543); errores = NULL
 for (k in 1:100) {
-  mue = sample(1:n, round(0.75 * n))
+  mue = sample(1:507, round(0.75 * 507))
   mod = lda(sexo ~ ., data = dat[mue, c(10:21, 25)])
   pre = predict(mod, newdata = dat[-mue, ])
-  tp = table(dat$sexo[-mue], pre$class)
-  errores[k] = (tp[1, 2] + tp[2, 1]) / sum(tp)
+  errores[k] = mean(pre$class != dat$sexo[-mue])
 }
-mean(errores)</pre>
-        </article>
+round(100 * mean(errores), 2)                        # error medio en %</pre><pre class="rout-o" aria-label="Salida de R">[1] 1.95</pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>¿Qué variables pesan más en la función estandarizada?</p><details class="ans"><summary>Ver respuesta</summary><p>C_cintura (1,061), C_muslo (−0,736), C_abdomen (−0,734), C_brazo (0,580) y C_hombros (0,354).</p></details></li><li><p>Los hombres tienen centroide positivo (2,38). ¿Qué indica un C_muslo grande, a igualdad del resto?</p><details class="ans"><summary>Ver respuesta</summary><p>Mujer: su coeficiente es negativo y empuja la puntuación hacia el centroide de las mujeres (−2,26).</p></details></li><li><p>¿Cuántos errores comete con los 507 datos?</p><details class="ans"><summary>Ver respuesta</summary><p>7: 3 mujeres clasificadas como hombres y 4 hombres como mujeres (1,4 %).</p></details></li><li><p>¿Por qué se repite 100 veces una partición entrenamiento / prueba? ¿Qué error sale?</p><details class="ans"><summary>Ver respuesta</summary><p>Porque el error en los mismos datos con los que se ajusta es optimista y una sola partición depende del azar. La media de 100 particiones es 1,95 %, algo mayor que el 1,4 % aparente.</p></details></li></ol></article>
         <article class="ex rex" id="ex-wdbc_lda"><h3>Discriminante: tumores benignos y malignos</h3><p class="meta">Datos: wdbc.txt · 569 tumores · <span class="rtag">Salida de R real</span></p><p>Discriminante lineal de diagnosis (B benigno, M maligno) con 10 medidas del núcleo celular.</p><div class="rbox"><div class="rbox-h"><span>Código y salida de R</span><small>Así te la dan en el examen</small></div><pre class="r">library(MASS)
 dat = read.table("wdbc.txt", header = TRUE)
 dat$diagnosis = factor(dat$diagnosis)
@@ -622,11 +724,68 @@ r2 = function(y, p) 1 - sum((y - p)^2) / sum((y - mean(y))^2)
 round(c(lineal = r2(log(test$precio), predict(m, test)),
         rf = r2(log(test$precio), predict(rf, test))), 3)</pre><pre class="rout-o" aria-label="Salida de R">lineal     rf 
  0.754  0.744 </pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>¿Cuántas variables prueba en cada división y por qué ese número?</p><details class="ans"><summary>Ver respuesta</summary><p>1: en regresión randomForest prueba p/3 variables, y con 5 explicativas queda 5/3 ≈ 1.</p></details></li><li><p>¿Qué significa «% Var explained: 74,27»?</p><details class="ans"><summary>Ver respuesta</summary><p>Es un <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> calculado con las observaciones fuera de bolsa (OOB): cada piso se predice solo con los árboles que no lo usaron. Funciona como una validación.</p></details></li><li><p>¿Qué variable es la más importante según %IncMSE?</p><details class="ans"><summary>Ver respuesta</summary><p>cent (52,74): si se mezclan sus valores al azar, el error es el que más sube. Según la pureza de nodos (IncNodePurity) la más importante es m2.</p></details></li><li><p>Compara el random forest con la regresión lineal en test.</p><details class="ans"><summary>Ver respuesta</summary><p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> en test: lineal 0,754, random forest 0,744. Prácticamente iguales: con log(precio) la relación es casi lineal y el bosque no aporta.</p></details></li></ol><details class="sol" data-src="codigo/bosque_houses.R"><summary>Regresión, árbol y random forest comparados (código de clase)</summary><pre class="r">Cargando…</pre></details></article>
-        <article class="ex">
-          <h3>Árbol de regresión del peso</h3>
-          <p class="meta">Datos: cuerpo.txt</p>
-          <details class="sol" data-src="codigo/arbol_cuerpo.R"><summary>Código de clase</summary><pre class="r">Cargando…</pre></details>
-        </article>
+        <article class="ex rex" id="ex-peso_tree"><h3>Árbol de regresión del peso</h3><p class="meta">Datos: cuerpo.txt · semilla 2026 · <span class="rtag">Salida de R real</span></p><p>Se hace crecer un árbol grande (cp = 0,001) y se poda con la regla de una desviación típica (1-ES).</p><div class="rbox"><div class="rbox-h"><span>Código y salida de R</span><small>Así te la dan en el examen</small></div><pre class="r">library(rpart)
+dat = read.table("cuerpo.txt", header = TRUE)
+dat$sexo = factor(dat$sexo, labels = c("Mujer", "Hombre"))
+set.seed(2026)
+t1 = rpart(peso ~ ., data = dat, cp = 0.001)
+tab = t1$cptable
+nrow(tab)                                  # árboles en la secuencia
+xe = tab[, "xerror"]; xs = tab[, "xstd"]
+im = which.min(xe)
+round(c(nsplit = tab[im, "nsplit"], xerror = xe[im], xstd = xs[im]), 4)
+(umbral = xe[im] + xs[im])
+i1 = which(xe &lt;= umbral)[1]
+round(tab[i1, ], 5)                          # árbol elegido con la regla 1-ES</pre><pre class="rout-o" aria-label="Salida de R">[1] 29
+   nsplit xerror.26   xstd.26 
+  25.0000    0.1326    0.0103 
+       26 
+0.1429018 
+       CP    nsplit rel error    xerror      xstd 
+  0.00225  18.00000   0.07041   0.14247   0.01078 </pre><pre class="r">t2 = prune(t1, cp = tab[i1, "CP"])
+t2</pre><pre class="rout-o" aria-label="Salida de R">n= 507 
+
+node), split, n, deviance, yval
+      * denotes terminal node
+
+ 1) root 507 90123.3400 69.14753  
+   2) C_cintura&lt; 76.35 264 13016.6700 59.07841  
+     4) C_pecho&lt; 85.45 133  3559.6770 54.41805  
+       8) C_cadera&lt; 89.05 38   395.1737 49.02632 *
+       9) C_cadera&gt;=89.05 95  1617.9390 56.57474  
+        18) C_muslo&lt; 57.45 81   879.2195 55.60247  
+          36) A_hombros&lt; 36.95 54   317.3283 54.29444 *
+          37) A_hombros&gt;=36.95 27   284.7207 58.21852 *
+        19) C_muslo&gt;=57.45 14   219.1400 62.20000 *
+     5) C_pecho&gt;=85.45 131  3635.6370 63.80992  
+      10) C_rodilla&lt; 35.95 70  1118.1740 60.67429  
+        20) A_codo&lt; 13.05 45   407.5720 58.82000 *
+        21) A_codo&gt;=13.05 25   277.3664 64.01200 *
+      11) C_rodilla&gt;=35.95 61  1039.4060 67.40820  
+        22) C_brazo&lt; 24.55 21   217.7400 64.10000 *
+        23) C_brazo&gt;=24.55 40   471.1790 69.14500 *
+   3) C_cintura&gt;=76.35 243 21261.0600 80.08683  
+     6) C_pecho&lt; 102.85 135  5229.3720 74.76370  
+      12) A_rodilla&lt; 18.85 46   762.1243 69.43478  
+        24) C_pecho&lt; 94.4 17   263.7800 66.50000 *
+        25) C_pecho&gt;=94.4 29   266.0917 71.15517 *
+      13) A_rodilla&gt;=18.85 89  2485.8110 77.51798  
+        26) C_cintura&lt; 81.95 42   664.9314 74.18571  
+          52) C_cadera&lt; 96.1 22   124.4436 71.37273 *
+          53) C_cadera&gt;=96.1 20   174.9120 77.28000 *
+        27) C_cintura&gt;=81.95 47   937.7591 80.49574  
+          54) C_brazo&lt; 27.65 18   193.4294 76.90556 *
+          55) C_brazo&gt;=27.65 29   368.3131 82.72414 *
+     7) C_pecho&gt;=102.85 108  7424.7210 86.74074  
+      14) C_cadera&lt; 100.45 38   927.0937 79.42632  
+        28) A_rodilla&lt; 19.25 13   139.6431 75.32308 *
+        29) A_rodilla&gt;=19.25 25   454.7600 81.56000 *
+      15) C_cadera&gt;=100.45 70  3360.9510 90.71143  
+        30) C_rodilla&lt; 40.95 54  1118.7860 88.36296  
+          60) C_hombros&lt; 126.85 44   568.2643 87.26136 *
+          61) C_hombros&gt;=126.85 10   262.1890 93.21000 *
+        31) C_rodilla&gt;=40.95 16   939.1775 98.63750 *</pre><pre class="r">round(t2$variable.importance[1:6] / sum(t2$variable.importance) * 100, 1)</pre><pre class="rout-o" aria-label="Salida de R">C_cintura   C_pecho  C_biceps C_hombros   C_brazo  AD_pecho 
+     18.7      16.7      14.8      14.5      12.7      12.2 </pre></div><h4 class="rq-h">Preguntas a partir de la salida</h4><ol class="rq"><li><p>Aplica la regla 1-ES con los números de la salida.</p><details class="ans"><summary>Ver respuesta</summary><p>El mínimo xerror es 0,1326 (25 particiones), con xstd 0,0103: umbral 0,1429. El primer árbol con xerror por debajo es el de 18 particiones (xerror 0,14247, CP 0,00225).</p></details></li><li><p>¿Cuántas hojas tiene el árbol podado?</p><details class="ans"><summary>Ver respuesta</summary><p>19 (18 particiones + 1).</p></details></li><li><p>¿Cuál es la primera partición y qué peso medio tiene cada rama?</p><details class="ans"><summary>Ver respuesta</summary><p>C_cintura &lt; 76,35: 264 personas con 59,1 kg de media frente a 243 con 80,1 kg.</p></details></li><li><p>¿Qué peso predice para alguien con cintura 80, pecho 105, cadera 102, rodilla 42?</p><details class="ans"><summary>Ver respuesta</summary><p>Cintura ≥ 76,35, pecho ≥ 102,85, cadera ≥ 100,45, rodilla ≥ 40,95: hoja 31, 98,6 kg.</p></details></li><li><p>¿Qué variable es la más importante?</p><details class="ans"><summary>Ver respuesta</summary><p>C_cintura (18,7 %), seguida muy de cerca por C_pecho (16,7 %) y C_biceps (14,8 %).</p></details></li></ol><details class="sol" data-src="codigo/arbol_cuerpo.R"><summary>Código de clase</summary><pre class="r">Cargando…</pre></details></article>
         <article class="ex rex" id="ex-sexo_tree"><h3>Árbol de clasificación: sexo</h3><p class="meta">Datos: cuerpo.txt · <span class="rtag">Salida de R real</span></p><p>Árbol de clasificación del sexo con dos variables: perímetro de cintura y de pecho.</p><div class="rbox"><div class="rbox-h"><span>Código y salida de R</span><small>Así te la dan en el examen</small></div><pre class="r">library(rpart)
 dat = read.table("cuerpo.txt", header = TRUE)
 dat$sexo = factor(dat$sexo, labels = c("Mujer", "Hombre"))

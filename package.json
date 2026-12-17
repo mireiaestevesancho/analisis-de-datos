@@ -2,7 +2,7 @@
   "name": "analisis-de-datos",
   "private": true,
   "scripts": {
-    "dev": "wrangler pages dev",
+    "dev": "wrangler dev",
     "db:local": "wrangler d1 execute analisis-de-datos --local --file=schema.sql"
   },
   "devDependencies": { "wrangler": "^4" }

@@ -45,7 +45,7 @@
       <div class="start"><div><h3>Vas a aprender</h3><ul><li>Cuándo tiene sentido reducir variables con componentes principales</li><li>Valores propios, pesos y cargas, y la diferencia entre ellos</li><li>Comunalidad y especificidad: qué variable está mejor explicada</li><li>Leer el biplot y los scores de las observaciones</li></ul></div>
         <div><h3>Necesitas</h3><ul><li>El tema 1 (matriz de correlaciones)</li><li>prinfact.R, gastos.csv, USAcrime.txt y cuerpo.txt</li></ul><p class="mins">Tiempo: unos 50 minutos</p></div>
         <div class="kw"><h3>Palabras clave</h3><p>estandarizar · valor propio · peso · carga · comunalidad · score · biplot</p></div></div>
-      <nav class="toc" aria-label="Apartados"><div class="toc-h"><strong>Apartados</strong><span>9 apartados · unos 12 min de lectura · márcalos al terminar</span></div><div class="toc-g"><a href="#objetivo" data-sec="objetivo"><span class="tn">1</span><span class="tt">Objetivo y cuándo usarlo</span><small>1 min</small><span class="chk" aria-hidden="true"></span></a><a href="#estandarizar" data-sec="estandarizar"><span class="tn">2</span><span class="tt">Datos estandarizados</span><small>1 min</small><span class="chk" aria-hidden="true"></span></a><a href="#concepto" data-sec="concepto"><span class="tn">3</span><span class="tt">Qué es una componente principal</span><small>1 min</small><span class="chk" aria-hidden="true"></span></a><a href="#cargas" data-sec="cargas"><span class="tn">4</span><span class="tt">Pesos, cargas, comunalidad y especificidad</span><small>1 min</small><span class="chk" aria-hidden="true"></span></a><a href="#cuantas" data-sec="cuantas"><span class="tn">5</span><span class="tt">¿Cuántas componentes?</span><small>1 min</small><span class="chk" aria-hidden="true"></span></a><a href="#graficos" data-sec="graficos"><span class="tn">6</span><span class="tt">Scores y biplot: cómo se interpretan</span><small>2 min</small><span class="chk" aria-hidden="true"></span></a><a href="#r" data-sec="r"><span class="tn">7</span><span class="tt">Componentes principales con R</span><small>2 min</small><span class="chk" aria-hidden="true"></span></a><a href="#paso" data-sec="paso"><span class="tn">R</span><span class="tt">Paso a paso en R: PCA de los delitos de EE. UU.</span><small>1 min</small><span class="chk" aria-hidden="true"></span></a><a href="#resultados" data-sec="resultados"><span class="tn">8</span><span class="tt">Resultados de referencia</span><small>2 min</small><span class="chk" aria-hidden="true"></span></a></div></nav>
+      <nav class="toc" aria-label="Apartados"><div class="toc-h"><strong>Apartados</strong><span>9 apartados · unos 15 min de lectura · márcalos al terminar</span></div><div class="toc-g"><a href="#objetivo" data-sec="objetivo"><span class="tn">1</span><span class="tt">Objetivo y cuándo usarlo</span><small>1 min</small><span class="chk" aria-hidden="true"></span></a><a href="#estandarizar" data-sec="estandarizar"><span class="tn">2</span><span class="tt">Datos estandarizados</span><small>1 min</small><span class="chk" aria-hidden="true"></span></a><a href="#concepto" data-sec="concepto"><span class="tn">3</span><span class="tt">Qué es una componente principal</span><small>1 min</small><span class="chk" aria-hidden="true"></span></a><a href="#cargas" data-sec="cargas"><span class="tn">4</span><span class="tt">Pesos, cargas, comunalidad y especificidad</span><small>1 min</small><span class="chk" aria-hidden="true"></span></a><a href="#cuantas" data-sec="cuantas"><span class="tn">5</span><span class="tt">¿Cuántas componentes?</span><small>1 min</small><span class="chk" aria-hidden="true"></span></a><a href="#graficos" data-sec="graficos"><span class="tn">6</span><span class="tt">Scores y biplot: cómo se interpretan</span><small>2 min</small><span class="chk" aria-hidden="true"></span></a><a href="#r" data-sec="r"><span class="tn">7</span><span class="tt">Componentes principales con R</span><small>5 min</small><span class="chk" aria-hidden="true"></span></a><a href="#paso" data-sec="paso"><span class="tn">R</span><span class="tt">Paso a paso en R: PCA de los delitos de EE. UU.</span><small>1 min</small><span class="chk" aria-hidden="true"></span></a><a href="#resultados" data-sec="resultados"><span class="tn">8</span><span class="tt">Resultados de referencia</span><small>2 min</small><span class="chk" aria-hidden="true"></span></a></div></nav>
       <section id="objetivo" class="lesson-card">
         <h2 class="sh"><span class="num">1</span><span class="st">Objetivo y cuándo usarlo</span><small class="mins">1 min</small></h2>
         <p>Transformar un conjunto de variables en otro <b>sustancialmente menor</b>, las componentes principales, que mantienen la máxima información del conjunto original.</p>
@@ -153,7 +153,7 @@ c100.7 8.3 195.3 44 280 108 55.3 42 101.7 93 139 153l9 14c2.7-4 5.7-8.7 9-14
       </section>
 
       <section id="r" class="lesson-card">
-        <h2 class="sh"><span class="num">7</span><span class="st">Componentes principales con R</span><small class="mins">2 min</small></h2>
+        <h2 class="sh"><span class="num">7</span><span class="st">Componentes principales con R</span><small class="mins">5 min</small></h2>
 <div class="lines" data-code="gastos = read.csv(&quot;gastos.csv&quot;, header = TRUE)
 x = gastos[, 3:8]; row.names(x) = gastos$PROVINC
 cor(x); pairs(x)
@@ -169,7 +169,102 @@ sol = prinfact(x, 2)             # solución con 2 componentes
 sol$loadings                     # CARGAS + communality + uniquiness
 sol$variances                    # varianza, proporción y acumulada
 sol$scores                       # puntuaciones
-max(abs(sol$scores[, 1]))        # score más alto en valor absoluto"><div class="lines-h"><span>Código explicado línea a línea</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>gastos = read.csv(&quot;gastos.csv&quot;, header = TRUE)</pre><p><code>read.csv</code> lee un archivo .csv (separado por comas). Header = TRUE: la primera fila son los nombres. Se guarda en <code>gastos</code>.</p></div><div class="ln"><pre>x = gastos[, 3:8]; row.names(x) = gastos$PROVINC</pre><p><code>row.names</code> pone o lee los nombres de las filas. Se guarda en <code>x</code>. Los corchetes <code>[filas, columnas]</code> eligen una parte de la tabla (un lado vacío = todas; un signo menos = quitar).</p></div><div class="ln"><pre>cor(x); pairs(x)</pre><p><code>cor</code> calcula la correlación (o la matriz de correlaciones); <code>pairs</code> dibuja todos los gráficos de dispersión dos a dos.</p></div><div class="ln"><pre>fit = princomp(x, cor = TRUE)</pre><p><code>princomp</code> calcula las componentes principales. Cor = TRUE: datos estandarizados. Se guarda en <code>fit</code>.</p></div><div class="ln"><pre>summary(fit)</pre><p><code>summary</code> resume el objeto: con datos, mínimo, cuartiles, media y máximo; con un modelo, la tabla de coeficientes, el error y el R². <span class="nota">Sdev, proporción y proporción acumulada</span></p></div><div class="ln"><pre>fit$sdev^2</pre><p>Valores propios. El <code>$</code> saca una parte del objeto: una columna de una tabla o un resultado guardado dentro de un modelo.</p></div><div class="ln"><pre>unclass(loadings(fit))</pre><p><code>unclass</code> quita el formato especial para ver la matriz completa; <code>loadings</code> saca la matriz de pesos (vectores propios), aunque R la llame «loadings». <span class="nota">Matriz de PESOS (vectores propios)</span></p></div><div class="ln"><pre>fit$scores</pre><p>Puntuaciones.</p></div><div class="ln"><pre>plot(fit, type = &quot;lines&quot;)</pre><p><code>plot</code> dibuja un gráfico (de dispersión si le das dos variables; con un modelo, sus gráficos). Type = "lines": gráfico del codo. <span class="nota">Gráfico del codo</span></p></div><div class="ln"><pre>biplot(fit)</pre><p><code>biplot</code> dibuja observaciones (scores) y variables (flechas) a la vez.</p></div><div class="ln"><pre>source(&quot;prinfact.R&quot;)</pre><p><code>source</code> carga funciones guardadas en un archivo .R. <span class="nota">Función de la asignatura</span></p></div><div class="ln"><pre>sol = prinfact(x, 2)</pre><p><code>prinfact</code> función de la asignatura: cargas, comunalidad, unicidad, varianzas y scores. Se guarda en <code>sol</code>. <span class="nota">Solución con 2 componentes</span></p></div><div class="ln"><pre>sol$loadings</pre><p>CARGAS + communality + uniquiness.</p></div><div class="ln"><pre>sol$variances</pre><p>Varianza, proporción y acumulada.</p></div><div class="ln"><pre>sol$scores</pre><p>Puntuaciones.</p></div><div class="ln"><pre>max(abs(sol$scores[, 1]))</pre><p><code>max</code> máximo; <code>abs</code> valor absoluto. Los corchetes <code>[filas, columnas]</code> eligen una parte de la tabla (un lado vacío = todas; un signo menos = quitar). <span class="nota">Score más alto en valor absoluto</span></p></div></div>
+max(abs(sol$scores[, 1]))        # score más alto en valor absoluto"><div class="lines-h"><span>Código explicado línea a línea · con la salida de R</span><button type="button" class="copy-all">Copiar código</button></div><div class="ln"><pre>gastos = read.csv(&quot;gastos.csv&quot;, header = TRUE)</pre><p><code>read.csv</code> lee un archivo .csv (separado por comas). Header = TRUE: la primera fila son los nombres. Se guarda en <code>gastos</code>.</p></div><div class="ln"><pre>x = gastos[, 3:8]; row.names(x) = gastos$PROVINC</pre><p><code>row.names</code> pone o lee los nombres de las filas. Se guarda en <code>x</code>. Los corchetes <code>[filas, columnas]</code> eligen una parte de la tabla (un lado vacío = todas; un signo menos = quitar).</p></div><div class="ln"><pre>cor(x); pairs(x)</pre><p><code>cor</code> calcula la correlación (o la matriz de correlaciones); <code>pairs</code> dibuja todos los gráficos de dispersión dos a dos.</p><pre class="ln-out">           ALIMENT   VESTIDO  VIVIENDA     SALUD    TRANSP   CULTURA
+ALIMENT  1.0000000 0.8014509 0.6246917 0.5763836 0.5651067 0.5743102
+VESTIDO  0.8014509 1.0000000 0.7304119 0.5969940 0.6787188 0.6690225
+VIVIENDA 0.6246917 0.7304119 1.0000000 0.6349795 0.7549201 0.8047886
+SALUD    0.5763836 0.5969940 0.6349795 1.0000000 0.7304955 0.8167526
+TRANSP   0.5651067 0.6787188 0.7549201 0.7304955 1.0000000 0.8234221
+CULTURA  0.5743102 0.6690225 0.8047886 0.8167526 0.8234221 1.0000000</pre></div><div class="ln"><pre>fit = princomp(x, cor = TRUE)</pre><p><code>princomp</code> calcula las componentes principales. Cor = TRUE: datos estandarizados. Se guarda en <code>fit</code>.</p></div><div class="ln"><pre>summary(fit)</pre><p><code>summary</code> resume el objeto: con datos, mínimo, cuartiles, media y máximo; con un modelo, la tabla de coeficientes, el error y el R². <span class="nota">Sdev, proporción y proporción acumulada</span></p><pre class="ln-out">Importance of components:
+                          Comp.1    Comp.2     Comp.3     Comp.4
+Standard deviation     2.1138449 0.8098562 0.60698331 0.47173282
+Proportion of Variance 0.7447234 0.1093112 0.06140479 0.03708864
+Cumulative Proportion  0.7447234 0.8540346 0.91543934 0.95252798
+                           Comp.5     Comp.6
+Standard deviation     0.40872965 0.34317950
+Proportion of Variance 0.02784332 0.01962869
+Cumulative Proportion  0.98037131 1.00000000</pre></div><div class="ln"><pre>fit$sdev^2</pre><p>Valores propios. El <code>$</code> saca una parte del objeto: una columna de una tabla o un resultado guardado dentro de un modelo.</p><pre class="ln-out">   Comp.1    Comp.2    Comp.3    Comp.4    Comp.5    Comp.6 
+4.4683403 0.6558670 0.3684287 0.2225319 0.1670599 0.1177722</pre></div><div class="ln"><pre>unclass(loadings(fit))</pre><p><code>unclass</code> quita el formato especial para ver la matriz completa; <code>loadings</code> saca la matriz de pesos (vectores propios), aunque R la llame «loadings». <span class="nota">Matriz de PESOS (vectores propios)</span></p><pre class="ln-out">            Comp.1      Comp.2      Comp.3     Comp.4      Comp.5
+ALIMENT  0.3750294  0.65127042  0.32329322  0.0759155  0.55709350
+VESTIDO  0.4079566  0.47738262 -0.11691613 -0.2300440 -0.73421875
+VIVIENDA 0.4172819 -0.04115174 -0.61259367  0.5242591  0.13665463
+SALUD    0.3983702 -0.35836660  0.68462697  0.1853328 -0.18059747
+TRANSP   0.4179071 -0.29541003 -0.19311296 -0.7653993  0.31009174
+CULTURA  0.4306449 -0.36133849 -0.02311699  0.2151387 -0.05588232
+               Comp.6
+ALIMENT   0.120685313
+VESTIDO   0.003228901
+VIVIENDA -0.394194458
+SALUD    -0.420947486
+TRANSP   -0.137116566
+CULTURA   0.796264792</pre></div><div class="ln"><pre>fit$scores</pre><p>Puntuaciones.</p><pre class="ln-out">                   Comp.1      Comp.2        Comp.3       Comp.4
+ALAVA         4.351031725  1.07362700 -0.7298193599  1.541308906
+ALBACETE     -2.306874726 -0.28466484 -0.1200753607  0.022123213
+ALICANTE      0.560342425 -0.87372974  0.3736124820 -0.186550974
+ALMERIA      -2.124776297 -0.31947445  0.0681385245  0.108890395
+AVILA        -1.470179974  0.67859463  0.2565200012 -0.058291414
+BADAJOZ      -3.207628182 -0.51697306 -0.3878749986 -0.118556794
+BALEARES      2.326089064 -0.59032490 -1.3771667772 -0.248588665
+BARCELONA     3.139706956 -0.92718442  0.6037352241  0.053316063
+BURGOS        0.451614069  0.28007015 -0.9941172411  0.770150832
+CACERES      -2.312832278 -0.54812116 -0.2684359645 -0.453256883
+CADIZ        -2.113291283 -0.34422144  0.1423499005  0.055534846
+CASTELLON     1.007715772 -0.44156279  0.4048513835  0.084654042
+C.REAL       -2.646463143 -0.10561739 -0.2056631855  0.576232465
+CORDOBA      -1.694991449 -0.05942391 -0.0067461054 -0.116090906
+CORU\xd1A    -0.002997063  1.26844975 -0.2663540440 -0.036066807
+CUENCA       -2.011504930 -0.25170115 -0.3800340175  0.239681099
+GERONA        3.637652128 -1.01943721  1.3239091282 -0.634642542
+GRANADA      -2.236393219 -0.19980662 -0.4397084356 -0.299687572
+GUADALAJARA  -1.972761084 -0.27641531 -0.0717409566  0.240421928
+GUIPUZCUA     3.942191587 -0.37822869 -0.3827776381  1.267292824
+HUELVA       -2.066441214 -0.27795834 -0.0406337617  0.229038408
+HUESCA        1.912290096 -0.20128085 -0.2895583569  0.058062312
+JAEN         -2.316740523 -0.18463448 -0.6246639519  0.464131110
+LEON         -0.237225026  0.06795130 -0.4572170584 -0.468323402
+LERIDA        2.173145270 -0.11816317  1.3878374692 -0.007776535
+RIOJA         0.303382178  0.55324446 -0.2811421257 -0.113052355
+LUGO          0.792010739  1.61042362  0.4460898536 -0.570686812
+…
+(salida recortada: 78 líneas más)</pre></div><div class="ln"><pre>plot(fit, type = &quot;lines&quot;)</pre><p><code>plot</code> dibuja un gráfico (de dispersión si le das dos variables; con un modelo, sus gráficos). Type = "lines": gráfico del codo. <span class="nota">Gráfico del codo</span></p></div><div class="ln"><pre>biplot(fit)</pre><p><code>biplot</code> dibuja observaciones (scores) y variables (flechas) a la vez.</p></div><div class="ln"><pre>source(&quot;prinfact.R&quot;)</pre><p><code>source</code> carga funciones guardadas en un archivo .R. <span class="nota">Función de la asignatura</span></p></div><div class="ln"><pre>sol = prinfact(x, 2)</pre><p><code>prinfact</code> función de la asignatura: cargas, comunalidad, unicidad, varianzas y scores. Se guarda en <code>sol</code>. <span class="nota">Solución con 2 componentes</span></p></div><div class="ln"><pre>sol$loadings</pre><p>CARGAS + communality + uniquiness.</p><pre class="ln-out">            Comp 1      Comp 2 communality uniquiness
+ALIMENT  0.7927540  0.52743536   0.9066470 0.09335303
+VESTIDO  0.8623571  0.38661125   0.8931279 0.10687206
+VIVIENDA 0.8820692 -0.03332699   0.7791567 0.22084326
+SALUD    0.8420928 -0.29022540   0.7933511 0.20664890
+TRANSP   0.8833908 -0.23923963   0.8376149 0.16238506
+CULTURA  0.9103164 -0.29263220   0.9143096 0.08569038</pre></div><div class="ln"><pre>sol$variances</pre><p>Varianza, proporción y acumulada.</p><pre class="ln-out">              Comp 1    Comp 2
+Variance   4.4683403 0.6558670
+Proportion 0.7447234 0.1093112
+Cumulative 0.7447234 0.8540346</pre></div><div class="ln"><pre>sol$scores</pre><p>Puntuaciones.</p><pre class="ln-out">                   Comp.1      Comp.2       Comp.3       Comp.4
+ALAVA         4.308991786  1.06325355 -0.722767800  1.526416683
+ALBACETE     -2.284585559 -0.28191439 -0.118915185  0.021909457
+ALICANTE      0.554928362 -0.86528771  0.370002615 -0.184748507
+ALMERIA      -2.104246576 -0.31638767  0.067480166  0.107838289
+AVILA        -1.455975004  0.67203801  0.254041489 -0.057728199
+BADAJOZ      -3.176635878 -0.51197804 -0.384127326 -0.117411291
+BALEARES      2.303614246 -0.58462114 -1.363860506 -0.246186786
+BARCELONA     3.109370912 -0.91822591  0.597901897  0.052800920
+BURGOS        0.447250546  0.27736409 -0.984512018  0.762709586
+CACERES      -2.290485549 -0.54282518 -0.265842319 -0.448877487
+CADIZ        -2.092872531 -0.34089555  0.140974507  0.054998265
+CASTELLON     0.997979159 -0.43729638  0.400939684  0.083836109
+C.REAL       -2.620892851 -0.10459691 -0.203676055  0.570664871
+CORDOBA      -1.678614336 -0.05884976 -0.006680924 -0.114969228
+CORU\xd1A    -0.002968105  1.25619391 -0.263780515 -0.035718327
+CUENCA       -1.992069644 -0.24926920 -0.376362105  0.237365286
+GERONA        3.602504906 -1.00958735  1.311117436 -0.628510586
+GRANADA      -2.214785048 -0.19787608 -0.435459945 -0.296791972
+GUADALAJARA  -1.953700144 -0.27374457 -0.071047791  0.238098957
+GUIPUZCUA     3.904101886 -0.37457422 -0.379079217  1.255048161
+HUELVA       -2.046475130 -0.27527269 -0.040241156  0.226825425
+HUESCA        1.893813429 -0.19933606 -0.286760626  0.057501310
+JAEN         -2.294356032 -0.18285053 -0.618628410  0.459646646
+LEON         -0.234932943  0.06729475 -0.452799399 -0.463798432
+LERIDA        2.152148205 -0.11702147  1.374428097 -0.007701398
+RIOJA         0.300450880  0.54789898 -0.278425713 -0.111960036
+LUGO          0.784358282  1.59486360  0.441779706 -0.565172800
+…
+(salida recortada: 78 líneas más)</pre></div><div class="ln"><pre>max(abs(sol$scores[, 1]))</pre><p><code>max</code> máximo; <code>abs</code> valor absoluto. Los corchetes <code>[filas, columnas]</code> eligen una parte de la tabla (un lado vacío = todas; un signo menos = quitar). <span class="nota">Score más alto en valor absoluto</span></p><pre class="ln-out">[1] 4.563806</pre></div></div>
         <p class="muted"><code>prinfact.R</code> está en <a href="datos.html">Datos y código</a>. Calcula las cargas multiplicando los pesos por <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1078em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9322em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal">λ</span></span></span><span style="top:-2.8922em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width='400em' height='1.08em' viewBox='0 0 400000 1080' preserveAspectRatio='xMinYMin slice'><path d='M95,702
 c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
 c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulacros · Análisis de Datos</title>
+  <meta name="claude:search" content="Simulacros tipo test de las pruebas de Análisis de Datos (PEP 1 y PEP 2, finales de enero) y tests por tema, con la salida de R de cada pregunta como en el examen, corrección al momento y explicación de cada respuesta.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="katex/katex.min.css"><script defer src="katex/katex.min.js"></script>
+  <script defer src="katex/auto-render.min.js"></script>
+  <script src="menu.js" defer></script>
+</head>
+<body class="study" style="--tc:#176854">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <aside class="sidebar" id="menu">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true">AD</span>
+      <span>Análisis de Datos<small>ETSII · UPM</small></span>
+    </a>
+    <nav aria-label="Estudio"><a href="index.html">Inicio</a><a href="index.html#temario">Temario</a><a href="ejercicios.html">Ejercicios en R</a><a href="simulacros.html" aria-current="page">Simulacros</a><a href="datos.html">Datos y código</a></nav>
+    <nav aria-label="Temas" class="navtemas">
+      <h2>Temas</h2><a href="tema0.html"><i class="dot" style="background:#3d4f66"></i>T0 · R desde cero</a><a href="tema1.html"><i class="dot" style="background:#2f6db3"></i>T1 · Descriptiva</a><a href="tema2.html"><i class="dot" style="background:#0f7d8c"></i>T2 · Regresión</a><a href="tema3.html"><i class="dot" style="background:#6d4bb3"></i>T3 · Componentes principales</a><a href="tema4.html"><i class="dot" style="background:#c2552f"></i>T4 · Análisis discriminante</a><a href="tema5.html"><i class="dot" style="background:#b07a0a"></i>T5 · Análisis clúster</a><a href="tema6.html"><i class="dot" style="background:#2c7a3f"></i>T6 · Árboles y random forest</a>
+    </nav>
+    <div class="sidebar-footer"><a href="https://cuartodegiti.es/">Cuarto de GITI</a></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <button id="menu-toggle" type="button" aria-controls="menu" aria-expanded="false">Menú</button>
+      <span>Análisis de Datos</span>
+      <a href="https://cuartodegiti.es/">Cuarto de GITI</a>
+      <div class="readbar" aria-hidden="true"><i></i></div>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <section class="study-hero">
+        <p class="eyebrow">Simulacros</p>
+        <h1>Preguntas de examen con corrección al momento</h1>
+        <p>Son las preguntas de las PEC y finales que me pasaste, con sus datos y opciones. Elige un examen o una mezcla del bloque, cada pregunta trae <b>el código y la salida de R</b>, como en el examen. Contesta y verás al instante la respuesta correcta y por qué.</p>
+        <div class="hero-facts"><span>Bloque 1 · PEP 1: temas 1 a 4</span><span>Bloque 2 · PEP 2: temas 5 y 6</span><span>Nota mínima 5 en cada bloque</span></div>
+      </section>
+      <section class="lesson-card">
+        <h2>Elige simulacro</h2>
+        <div class="simbar" id="simbar" role="group" aria-label="Simulacros"></div>
+        <p class="legend">Consejo: ten RStudio abierto con los <a href="datos.html">archivos de datos</a> y resuelve cada pregunta antes de pulsar. En el examen cada pregunta vale 1 punto y hay opción «En blanco».</p>
+      </section>
+      <section class="lesson-card" id="simhead" aria-live="polite"></section>
+      <div id="quiz"></div>
+      <section class="lesson-card">
+        <h2>Sobre las soluciones</h2>
+        <ul>
+          <li>Cuando el examen traía la corrección (hojas de Moodle o soluciones del profesor), la respuesta es esa.</li>
+          <li>Las PEC 2 de 2022 y el final de enero de 2023 venían sin corregir: las he recalculado en R 4.3 con el código que se indica. Las preguntas con semilla (kmeans, randomForest, sample) pueden variar algo con otra versión de R.</li>
+          <li>Dos casos donde la hoja corregida no cuadra con la salida de R: la descriptiva de fev (PEC 1 2021-22) y gastos2 (PEC 1 2024, comprobado ya con el archivo gastos2.txt). Lo explico en cada pregunta.</li>
+          <li>Todas las salidas son de R de verdad, ejecutado con los datos de clase. ldaPlus (paquete multiUS) no se pudo instalar: en esas preguntas su salida está calculada con R base y da los mismos números. Solo falta el archivo de la demanda eléctrica: en esa pregunta se muestra el resultado de la tarea.</li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+  <script src="meta.js"></script>
+  <script src="sims.js"></script>
+  <script src="progress.js"></script>
+  <script src="sims_out.js"></script><script src="quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar · Análisis de Datos</title>
+  <meta name="description" content="Academia de Análisis de Datos de 4.º GITI (ETSII-UPM). Entra con tu cuenta de Google para acceder.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{display:grid;place-items:center;min-height:100dvh;padding:20px}
+    .entrar{max-width:440px;width:100%;text-align:center;display:grid;gap:14px;padding:34px 28px}
+    .entrar .mark{margin:0 auto;width:56px;height:56px;font-size:1.25rem}
+    .entrar h1{margin:0;font-size:1.6rem}
+    .entrar p{margin:0}
+    #gbtn{display:flex;justify-content:center;min-height:44px}
+    .entrar small{color:var(--muted)}
+    .err{color:#b42318;font-weight:600}
+  </style>
+</head>
+<body>
+  <main class="lesson-card entrar">
+    <span class="mark" aria-hidden="true">AD</span>
+    <h1>Análisis de Datos</h1>
+    <p>La academia de Análisis de Datos de 4.º GITI: temario desde cero, R paso a paso, simulacros y apuntes en PDF.</p>
+    <p><b>Entra con tu cuenta de Google</b> para acceder. Tu progreso se guarda en tu cuenta y lo recuperas en cualquier dispositivo.</p>
+    <div id="gbtn"></div>
+    <p id="msg" role="status"></p>
+    <small>Solo guardamos tu nombre, correo, foto y progreso. <a href="privacidad">Política de privacidad</a> · <a href="https://cuartodegiti.es/">Cuarto de GITI</a></small>
+  </main>
+  <script>
+    (async () => {
+      const msg = document.getElementById('msg');
+      const params = new URLSearchParams(location.search);
+      let volver = params.get('volver') || '/';
+      if (!volver.startsWith('/') || volver.startsWith('//') || volver.startsWith('/entrar')) volver = '/';
+      try {
+        const yo = await (await fetch('api/yo', {credentials: 'same-origin'})).json();
+        if (yo.usuario) { location.replace(volver); return; }
+        const cfg = await (await fetch('api/config')).json();
+        if (!cfg.googleClientId) throw new Error('Falta el ID de cliente de Google');
+        await new Promise((ok, ko) => {
+          const s = document.createElement('script');
+          s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = ok; s.onerror = ko;
+          document.head.appendChild(s);
+        });
+        google.accounts.id.initialize({
+          client_id: cfg.googleClientId, ux_mode: 'popup', use_fedcm_for_prompt: true,
+          callback: async resp => {
+            msg.className = ''; msg.textContent = 'Entrando…';
+            const r = await fetch('api/auth/google', {method: 'POST', headers: {'content-type': 'application/json'},
+              body: JSON.stringify({credential: resp.credential}), credentials: 'same-origin'});
+            if (r.ok) location.replace(volver);
+            else { msg.className = 'err'; msg.textContent = 'No se ha podido iniciar sesión. Inténtalo otra vez.'; }
+          }
+        });
+        google.accounts.id.renderButton(document.getElementById('gbtn'),
+          {theme: 'filled_blue', size: 'large', text: 'signin_with', shape: 'pill', locale: 'es', width: 280});
+        google.accounts.id.prompt();
+      } catch (e) {
+        msg.className = 'err';
+        msg.textContent = 'No se ha podido cargar el acceso con Google. Recarga la página.';
+      }
+    })();
+  </script>
+</body>
+</html>

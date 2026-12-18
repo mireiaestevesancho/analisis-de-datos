@@ -45,9 +45,22 @@ const Progreso = (() => {
     if (nube || (db && uid)) {
       clearTimeout(timer);
       estado('Guardando…');
-      timer = setTimeout(() => subir().catch(() => estado('Guardado en este navegador')), 800);
+      timer = setTimeout(() => { timer = null; subir().catch(() => estado('Guardado en este navegador')); }, 250);
     }
   }
+
+  // Si quedaba algo por subir y se sale de la página, se sube ya (sin perder el último cambio)
+  function vaciar() {
+    if (!timer) return;
+    clearTimeout(timer); timer = null;
+    if (nube) {
+      try { fetch('api/progreso', {method: 'PUT', headers: {'content-type': 'application/json'}, body: JSON.stringify(P), credentials: 'same-origin', keepalive: true}); } catch (e) {}
+    } else if (db && uid) {
+      subir().catch(() => {});
+    }
+  }
+  addEventListener('pagehide', vaciar);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') vaciar(); });
 
   // ---- Cuenta de Google (solo cuando la web está en Cloudflare con /api) ----
   let gisListo = null;

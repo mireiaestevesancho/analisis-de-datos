@@ -178,6 +178,8 @@ const Progreso = (() => {
       P.sims[simId] = {ans, ok, n, done, best: Math.max(prev.best || 0, done === n ? ok : 0), t: Date.now()};
       save();
     },
+    // Tests aleatorios: guardar su orden y desde cuándo cuentan las respuestas mostradas
+    simSet(simId, obj) { P.sims[simId] = Object.assign({}, P.sims[simId], obj, {t: Date.now()}); save(); },
     resetSim(simId) { const s = P.sims[simId]; if (s) { P.sims[simId] = {best: s.best || 0, t: Date.now()}; save(); } },
     tema(k, on) { P.temas[k] = {on, t: Date.now()}; save(); },
     sec(k, sid, on) { P.secs[k + '#' + sid] = {on, t: Date.now()}; save(); },

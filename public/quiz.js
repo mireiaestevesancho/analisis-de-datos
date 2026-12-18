@@ -22,10 +22,19 @@
     }).join('') + '</div></div>').join('');
   };
 
-  function pick(sim) {
+  // Los tests aleatorios guardan su orden: al volver salen igual, con lo que ya habías contestado
+  function pick(sim, nuevo) {
     if (sim.list) return sim.list;
-    const ids = Object.keys(POOL).filter(k => sim.random.includes(POOL[k].t));
-    return shuffle(ids).slice(0, sim.n);
+    const todas = Object.keys(POOL).filter(k => sim.random.includes(POOL[k].t));
+    const saved = Progreso.get().sims[sim.id];
+    if (!nuevo && saved && Array.isArray(saved.order)) {
+      let ids = saved.order.filter(k => POOL[k] && sim.random.includes(POOL[k].t));
+      if (sim.n >= todas.length) ids = ids.concat(shuffle(todas.filter(k => !ids.includes(k))));   // preguntas nuevas, al final
+      if (ids.length) return ids;
+    }
+    const ids = shuffle(todas).slice(0, sim.n);
+    Progreso.simSet(sim.id, {order: ids, desde: nuevo ? Date.now() : 0});   // la primera vez se ven también las respuestas que ya tenías
+    return ids;
   }
 
   function score() {
@@ -47,14 +56,14 @@
     return `<div class="rbox"><div class="rbox-h"><span>Código y salida de R</span></div><pre class="r">${esc(q.code)}</pre><pre class="rout-o">${esc(o.out)}</pre></div>${nota}`;
   }
 
-  function render(id) {
+  function render(id, nuevo) {
     const sim = SIMS.find(s => s.id === id) || SIMS[0];
-    const ids = pick(sim);
+    const ids = pick(sim, nuevo);
     state = {sim, ids, answers: ids.map(() => null)};
     head.innerHTML = `<h2>${sim.name}</h2><p>${sim.desc}</p>
       <div class="score"></div><div class="bar"><i style="width:0"></i></div>
-      <div class="actions"><button type="button" id="again">${sim.list ? 'Empezar de nuevo' : 'Otras preguntas'}</button></div>`;
-    head.querySelector('#again').addEventListener('click', () => { if (sim.list) Progreso.resetSim(sim.id); render(sim.id); });
+      <div class="actions"><button type="button" id="again">${sim.list ? 'Empezar de nuevo' : (sim.n >= 99 ? 'Barajar y empezar de nuevo' : 'Otras preguntas')}</button></div>`;
+    head.querySelector('#again').addEventListener('click', () => { if (sim.list) { Progreso.resetSim(sim.id); render(sim.id); } else render(sim.id, true); });
     box.innerHTML = ids.map((qid, i) => {
       const q = POOL[qid];
       const other = (SRC[qid] || []).filter(n => n !== sim.name);
@@ -71,6 +80,10 @@
     labels();
     const saved = Progreso.get().sims[sim.id];
     if (sim.list && saved && saved.ans && saved.ans.length === ids.length) saved.ans.forEach((o, i) => { if (o !== null) apply(i, o); });
+    if (!sim.list) {
+      const desde = (saved && saved.desde) || 0, Q = Progreso.get().q;
+      ids.forEach((qid, i) => { const r = Q[qid]; if (r && (r.t || 0) >= desde && r.a !== undefined && r.a !== null) apply(i, r.a); });
+    }
     score();
     if (location.hash !== '#' + sim.id) history.replaceState(null, '', '#' + sim.id);
   }

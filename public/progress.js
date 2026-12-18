@@ -2,7 +2,7 @@
 // Dentro de Claude, sin servidor, usa la cuenta de Claude si la plataforma lo permite.
 const Progreso = (() => {
   const KEY = 'ad-progreso-v1';
-  const vacio = () => ({v: 1, q: {}, sims: {}, temas: {}, secs: {}, t: 0});
+  const vacio = () => ({v: 1, q: {}, sims: {}, temas: {}, secs: {}, ej: {}, t: 0});
   let P = vacio();
   let db = null, uid = null, timer = null, nube = false, yo = null;
   const subs = [];
@@ -15,7 +15,7 @@ const Progreso = (() => {
   // Une dos progresos quedándose con lo más reciente de cada cosa
   function merge(a, b) {
     const r = vacio();
-    for (const k of ['q', 'temas', 'sims', 'secs']) {
+    for (const k of ['q', 'temas', 'sims', 'secs', 'ej']) {
       r[k] = Object.assign({}, a[k]);
       for (const [id, v] of Object.entries(b[k] || {})) {
         const cur = r[k][id];
@@ -169,6 +169,9 @@ const Progreso = (() => {
     tema(k, on) { P.temas[k] = {on, t: Date.now()}; save(); },
     sec(k, sid, on) { P.secs[k + '#' + sid] = {on, t: Date.now()}; save(); },
     secOn: (k, sid) => !!(P.secs[k + '#' + sid] && P.secs[k + '#' + sid].on),
+    // Ejercicios: el ejercicio entero (id) y cada pregunta (id#n)
+    ej(id, on) { P.ej = P.ej || {}; P.ej[id] = {on, t: Date.now()}; save(); },
+    ejOn: id => !!(P.ej && P.ej[id] && P.ej[id].on),
     // Avance de un tema: 60 % apartados marcados + 40 % preguntas de examen del tema contestadas
     stats(k) {
       const m = (typeof TEMAS_META !== 'undefined') ? TEMAS_META.find(t => t.k === k) : null;
